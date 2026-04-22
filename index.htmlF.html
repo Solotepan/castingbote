@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>РОЛЬ — кастинги для актёров</title>
+<style>
+:root{
+  --bg:#070d1a;--bg2:#0d1626;--bg3:#142038;
+  --border:rgba(100,160,255,0.1);--border2:rgba(100,160,255,0.2);
+  --text:#e8f0ff;--text2:#7a95c0;--text3:#3a506a;
+  --accent:#f5c842;--accent2:#b89a20;
+  --red:#e05a5a;--green:#3ecf8e;
+  --font:'Georgia','Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px;}
+.logo{font-family:var(--font);font-size:1.3rem;letter-spacing:0.15em;color:var(--accent);cursor:pointer;display:flex;align-items:center;gap:10px;}
+.logo-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.35;transform:scale(0.65);}}
+.nav-links{display:flex;gap:0.5rem;}
+.nav-btn{background:none;border:1px solid var(--border2);color:var(--text2);padding:6px 16px;border-radius:4px;cursor:pointer;font-size:0.82rem;letter-spacing:0.05em;transition:all 0.2s;}
+.nav-btn:hover,.nav-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+.nav-btn.ghost{border-color:transparent;}
+.nav-btn.ghost:hover{background:var(--bg3);border-color:var(--border);color:var(--text);}
+
+.page{display:none;}
+.page.active{display:block;}
+
+.ticker{background:var(--bg2);border-bottom:1px solid var(--border);overflow:hidden;height:30px;display:flex;align-items:center;}
+.ticker-track{display:flex;animation:tick 45s linear infinite;white-space:nowrap;}
+.ticker-item{font-size:0.67rem;letter-spacing:0.14em;color:var(--text3);padding:0 2rem;border-right:1px solid var(--border);text-transform:uppercase;}
+.ticker-item em{color:var(--accent);font-style:normal;opacity:0.7;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* HERO — новый трёхколоночный */
+.hero{height:calc(100vh - 86px);max-height:780px;display:grid;grid-template-columns:36px 190px 1fr 190px 36px;position:relative;overflow:hidden;}
+.hero-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(50,100,200,0.025) 3px,rgba(50,100,200,0.025) 4px);pointer-events:none;z-index:0;}
+
+/* Центр */
+.hero-center{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:0.75rem 0.5rem 0.5rem;overflow:visible;position:relative;z-index:1;border-left:1px solid var(--border);border-right:1px solid var(--border);background:radial-gradient(ellipse 90% 70% at 50% 50%,rgba(20,50,120,0.45) 0%,transparent 100%);}
+.hero-kicker{font-size:0.65rem;letter-spacing:0.3em;color:var(--accent);text-transform:uppercase;margin-bottom:1.5rem;opacity:0.8;}
+.hero-camera{margin-bottom:0.25rem;width:100%;display:flex;justify-content:center;}
+.hero h1{font-family:var(--font);font-size:clamp(2.2rem,3.6vw,3.8rem);font-weight:400;line-height:1.1;position:relative;}
+.hero h1 em{font-style:italic;color:var(--accent);text-shadow:0 0 40px rgba(245,200,66,0.35);}
+.hero-sub{font-size:0.9rem;color:var(--text2);max-width:340px;line-height:1.82;margin-bottom:2.5rem;}
+.cta-group{display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;margin-bottom:0.5rem;}
+.btn{padding:11px 26px;border-radius:4px;cursor:pointer;font-size:0.87rem;letter-spacing:0.06em;border:none;transition:all 0.2s;display:inline-block;text-decoration:none;}
+.btn-primary{background:var(--accent);color:var(--bg);font-weight:600;}
+.btn-primary:hover{background:#d4c48e;transform:translateY(-1px);}
+.btn-outline{background:none;border:1px solid var(--border2);color:var(--text);}
+.btn-outline:hover{background:var(--bg3);border-color:var(--accent2);}
+.btn-ghost{background:none;border:none;color:rgba(245,200,66,0.5);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;padding:8px 0;transition:all 0.3s;display:flex;align-items:center;gap:8px;}
+.btn-ghost:hover{color:var(--accent);letter-spacing:0.2em;}
+.btn-ghost::before{content:'';width:20px;height:1px;background:currentColor;transition:width 0.3s;}
+.btn-ghost:hover::before{width:32px;}
+
+/* Боковые панели персонажей */
+/* ПЛЁНКА */
+.filmstrip{background:#0a0a08;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;overflow:hidden;position:relative;}
+.filmstrip-left{border-right:1px solid rgba(255,255,255,0.06);}
+.filmstrip-right{border-left:1px solid rgba(255,255,255,0.06);}
+.film-hole{width:20px;height:14px;border-radius:3px;background:#000;border:1px solid rgba(255,255,255,0.15);flex-shrink:0;margin:5px 0;}
+/* ПАНЕЛИ */
+.char-panel{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--bg2);}
+.char-panel-left{border-left:1px solid var(--border);border-right:1px solid var(--border);}
+.char-panel-right{border-left:1px solid var(--border);border-right:1px solid var(--border);}
+/* Маркер снизу */
+.panel-marker{position:absolute;bottom:0;left:0;right:0;z-index:10;padding:0.5rem 0.75rem;display:flex;align-items:center;gap:6px;border-top:1px solid var(--border);background:rgba(7,13,26,0.95);}
+.panel-marker-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.panel-marker-label{font-size:0.62rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:600;}
+/* Карточка — центрирована, обрезана сверху 15% и снизу под маркер */
+.stream-card{position:absolute;left:0;right:0;top:0;bottom:34px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0.75rem 0.9rem;}
+
+/* SVG-персонаж */
+.char-figure{position:relative;width:100%;flex:1;display:flex;align-items:center;justify-content:center;}
+.char-svg-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.8s ease;}
+.char-svg-wrap.visible{opacity:1;}
+.char-quote-area{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 1.5rem 2rem;background:linear-gradient(to top,rgba(7,13,26,0.98) 55%,transparent);z-index:2;}
+.char-quote-text{font-family:var(--font);font-style:italic;font-size:0.82rem;color:var(--text2);line-height:1.65;margin-bottom:0.5rem;}
+.char-quote-who{font-size:0.65rem;letter-spacing:0.12em;color:var(--accent2);text-transform:uppercase;}
+.char-quote-film{font-size:0.62rem;color:var(--text3);margin-top:2px;}
+.char-dots{display:flex;gap:5px;justify-content:center;padding:0.75rem 0 1.25rem;}
+.char-glow-wrap{width:100%;display:flex;justify-content:center;animation:float 6s ease-in-out infinite;padding:0 8px;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@media(prefers-reduced-motion:reduce){.char-glow-wrap{animation:none;}}
+.char-panel::before{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:radial-gradient(ellipse 80% 40% at 50% 100%,rgba(40,80,180,0.12) 0%,transparent 70%);pointer-events:none;z-index:1;}
+.char-panel-left::after{content:'';position:absolute;top:20%;right:0;width:1px;height:60%;background:linear-gradient(to bottom,transparent,rgba(100,160,255,0.2),transparent);}
+.char-panel-right::after{content:'';position:absolute;top:20%;left:0;width:1px;height:60%;background:linear-gradient(to bottom,transparent,rgba(245,200,66,0.15),transparent);}
+.cdot{width:5px;height:5px;border-radius:50%;background:var(--border2);cursor:pointer;border:none;transition:all 0.25s;}
+.cdot.active{background:var(--accent);width:14px;border-radius:3px;}
+
+/* СУТЬ модал */
+.soul-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;padding:2rem;}
+.soul-overlay.open{display:flex;}
+.soul-modal{max-width:600px;width:100%;position:relative;}
+.soul-overlay{background:rgba(2,6,18,0.95)!important;}
+.soul-close{position:absolute;top:-2rem;right:0;background:none;border:none;color:var(--text3);font-size:1rem;cursor:pointer;letter-spacing:0.1em;}
+.soul-close:hover{color:var(--text);}
+.soul-kicker{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--accent2);margin-bottom:2rem;}
+.soul-body{font-family:var(--font);font-size:1.2rem;line-height:1.82;color:var(--text);margin-bottom:2.5rem;}
+.soul-body strong{color:var(--accent);font-weight:400;}
+.soul-quotes{display:flex;flex-direction:column;gap:1.25rem;}
+.soul-q{border-left:1px solid var(--accent2);padding-left:1.2rem;}
+.soul-q p{font-family:var(--font);font-style:italic;font-size:0.9rem;color:var(--text2);line-height:1.65;margin-bottom:0.3rem;}
+.soul-q cite{font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;font-style:normal;}
+
+/* CHARS */
+.char-strip{border-top:1px solid var(--border);border-bottom:1px solid var(--border);height:42px;overflow:hidden;display:flex;align-items:center;background:var(--bg2);position:relative;}
+.char-strip::before,.char-strip::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;}
+.char-strip::before{left:0;background:linear-gradient(to right,var(--bg2),transparent);}
+.char-strip::after{right:0;background:linear-gradient(to left,var(--bg2),transparent);}
+.char-track{display:flex;animation:chars 55s linear infinite;white-space:nowrap;}
+.char-tag{font-size:0.7rem;letter-spacing:0.07em;color:var(--text3);padding:0 1.5rem;border-right:1px solid var(--border);cursor:default;transition:color 0.2s;}
+.char-tag:hover{color:var(--accent);}
+.char-tag b{color:var(--text2);font-weight:400;}
+@keyframes chars{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* PATHS */
+.paths{display:grid;grid-template-columns:1fr 1fr;background:var(--border);border-bottom:1px solid var(--border);}
+.path{padding:3rem;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;background:var(--bg2);border-top:1px solid var(--border);}
+.path:hover{background:var(--bg3);}
+.path+.path{border-left:1px solid var(--border);}
+.path-label{font-size:0.6rem;letter-spacing:0.25em;color:var(--text3);text-transform:uppercase;margin-bottom:1rem;}
+.path-title{font-family:var(--font);font-size:1.75rem;font-weight:400;margin-bottom:0.75rem;}
+.path-desc{font-size:0.87rem;color:var(--text2);line-height:1.72;max-width:320px;}
+.path-cta{margin-top:1.5rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.06em;}
+.path-bg{position:absolute;right:-15px;bottom:-25px;font-family:var(--font);font-size:9rem;color:rgba(255,255,255,0.018);pointer-events:none;user-select:none;line-height:1;}
+
+/* MANIFESTO */
+.manifesto{display:grid;grid-template-columns:1fr 1fr;gap:4rem;padding:5rem 4rem;max-width:1100px;margin:0 auto;border-top:1px solid var(--border);}
+.m-kicker{font-size:0.66rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--accent2);margin-bottom:1.5rem;}
+.m-text{font-family:var(--font);font-size:1.3rem;line-height:1.78;font-weight:400;}
+.m-text strong{color:var(--accent);font-weight:400;}
+.q-block{border-left:2px solid var(--accent2);padding-left:1.4rem;margin-bottom:1.75rem;}
+.q-block p{font-family:var(--font);font-style:italic;font-size:0.95rem;color:var(--text2);line-height:1.7;margin-bottom:0.35rem;}
+.q-block cite{font-size:0.68rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;font-style:normal;}
+
+/* CASTINGS PAGE */
+.page-inner{max-width:980px;margin:0 auto;padding:3rem 2rem;}
+.page-title{font-family:var(--font);font-size:1.55rem;font-weight:400;margin-bottom:0.4rem;}
+.fq{font-family:var(--font);font-style:italic;font-size:0.78rem;color:var(--text3);}
+.fq span{color:var(--accent2);}
+.castings-wrap{display:grid;grid-template-columns:1fr 270px;gap:2rem;margin-top:2rem;align-items:start;}
+.filters{display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:1.25rem;}
+.f-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:5px 13px;border-radius:20px;cursor:pointer;font-size:0.77rem;transition:all 0.2s;}
+.f-btn:hover{border-color:var(--accent2);color:var(--text);}
+.f-btn.active{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600;}
+.castings-grid{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.c-card{background:var(--bg2);padding:1.2rem 1.4rem;transition:background 0.2s;display:grid;grid-template-columns:1fr auto;gap:0.4rem 1rem;}
+.c-card:hover{background:var(--bg3);}
+.c-title{font-size:0.95rem;font-weight:500;margin-bottom:0.3rem;}
+.c-meta{display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.45rem;}
+.badge{font-size:0.65rem;padding:2px 7px;border-radius:3px;letter-spacing:0.04em;text-transform:uppercase;font-weight:600;}
+.b-type{background:rgba(200,184,130,0.1);color:var(--accent);}
+.b-sub{background:rgba(255,255,255,0.04);color:var(--text2);}
+.b-paid{background:rgba(39,174,96,0.1);color:#4ec882;}
+.b-free{background:rgba(255,255,255,0.03);color:var(--text3);}
+.b-urg{background:rgba(200,50,30,0.12);color:#e88;}
+.c-desc{font-size:0.82rem;color:var(--text2);line-height:1.55;}
+.c-right{text-align:right;white-space:nowrap;}
+.c-dl{font-size:0.73rem;color:var(--text3);margin-bottom:0.25rem;}
+.c-age{font-size:0.73rem;color:var(--text2);}
+.c-pay{font-size:0.73rem;color:var(--accent);margin-top:0.25rem;}
+.c-apply{margin-top:0.7rem;background:none;border:1px solid var(--border2);color:var(--text2);padding:4px 12px;border-radius:4px;cursor:pointer;font-size:0.77rem;transition:all 0.2s;}
+.c-apply:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+.c-apply.applied{background:rgba(39,174,96,0.08);border-color:#27ae60;color:#4ec882;cursor:default;}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:1rem;position:sticky;top:68px;}
+.sw{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.2rem;}
+.sw-label{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem;}
+.sw-q{font-family:var(--font);font-style:italic;font-size:0.86rem;color:var(--text2);line-height:1.65;margin-bottom:0.5rem;}
+.sw-c{font-size:0.67rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;}
+.sw-hr{border:none;border-top:1px solid var(--border);margin:0.75rem 0;}
+.rod-name{font-family:var(--font);font-size:1.15rem;color:var(--accent);margin-bottom:0.2rem;}
+.rod-film{font-size:0.72rem;color:var(--text2);margin-bottom:0.75rem;}
+.rod-desc{font-size:0.78rem;color:var(--text2);line-height:1.6;}
+
+/* ADD PAGE */
+.add-wrap{display:grid;grid-template-columns:1fr 290px;gap:3rem;max-width:880px;margin:0 auto;padding:3rem 2rem;align-items:start;}
+.add-aside{position:sticky;top:68px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.5rem;}
+.add-aside h4{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin-bottom:1.25rem;}
+.tip{font-size:0.81rem;color:var(--text2);line-height:1.65;padding-bottom:0.9rem;border-bottom:1px solid var(--border);margin-bottom:0.9rem;}
+.tip:last-child{border:none;margin:0;padding:0;}
+.tip strong{color:var(--accent);font-weight:400;}
+.aside-quote{font-family:var(--font);font-style:italic;font-size:0.8rem;color:var(--text3);line-height:1.6;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);}
+
+/* MODAL */
+.modal-ov{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.8);align-items:center;justify-content:center;padding:1rem;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:2rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;}
+.modal h3{font-family:var(--font);font-size:1.3rem;font-weight:400;margin-bottom:1.5rem;}
+.mc{float:right;background:none;border:none;color:var(--text2);font-size:1.2rem;cursor:pointer;margin-left:1rem;}
+.mc:hover{color:var(--text);}
+.auth-tabs{display:flex;margin-bottom:1.5rem;border:1px solid var(--border2);border-radius:4px;overflow:hidden;}
+.at{flex:1;padding:8px;background:none;border:none;color:var(--text2);cursor:pointer;font-size:0.84rem;transition:all 0.2s;}
+.at.active{background:var(--accent);color:var(--bg);font-weight:600;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:0.73rem;color:var(--text2);margin-bottom:0.32rem;letter-spacing:0.06em;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:9px 12px;border-radius:4px;font-size:0.86rem;font-family:var(--sans);transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--accent2);}
+.fg textarea{resize:vertical;min-height:80px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;}
+.fs{width:100%;padding:11px;background:var(--accent);border:none;color:var(--bg);font-size:0.9rem;font-weight:600;border-radius:4px;cursor:pointer;transition:background 0.2s;letter-spacing:0.04em;}
+.fs:hover{background:#d4c48e;}
+.fm{font-size:0.82rem;margin-top:0.7rem;text-align:center;min-height:1.1em;}
+.fm.ok{color:#4ec882;}
+.fm.err{color:#e88;}
+
+/* PROFILE */
+.prof-wrap{max-width:660px;margin:0 auto;padding:3rem 2rem;}
+.prof-av{width:60px;height:60px;border-radius:50%;background:var(--bg3);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:1.3rem;color:var(--accent);margin-bottom:1rem;}
+.prof-name{font-family:var(--font);font-size:1.55rem;font-weight:400;margin-bottom:0.2rem;}
+.prof-sub{font-size:0.84rem;color:var(--text2);margin-bottom:2rem;}
+.prof-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.4rem;margin-bottom:1rem;}
+.prof-card h4{font-size:0.63rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem;}
+.pr{display:flex;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid var(--border);font-size:0.86rem;}
+.pr:last-child{border:none;}
+.pr span:first-child{color:var(--text2);}
+.pr span:last-child{font-weight:500;}
+.ai{background:var(--bg3);border-radius:4px;padding:0.7rem 1rem;font-size:0.84rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;}
+.logout{margin-top:1.5rem;background:none;border:1px solid var(--border);color:var(--text3);padding:8px 16px;border-radius:4px;cursor:pointer;font-size:0.81rem;transition:all 0.2s;}
+.logout:hover{border-color:var(--red);color:var(--red);}
+.empty{text-align:center;padding:3rem 1rem;color:var(--text3);font-family:var(--font);font-style:italic;}
+
+.kiosk{border-top:1px solid var(--border);overflow:hidden;background:var(--bg2);padding:2.5rem 0 2rem;}
+.kiosk-label{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--text3);text-align:center;margin-bottom:1.5rem;}
+.kiosk-track{display:flex;gap:0;animation:kiosk-scroll 60s linear infinite;}
+.kiosk-track:hover{animation-play-state:paused;}
+@keyframes kiosk-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.kiosk-card{flex-shrink:0;width:120px;margin:0 8px;cursor:default;position:relative;}
+.kiosk-card:hover .kc-poster{transform:scale(1.04) translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.6);}
+.kc-poster{width:120px;height:168px;border-radius:4px;overflow:hidden;transition:all 0.3s;border:1px solid var(--border2);position:relative;}
+.kc-title{font-size:0.62rem;color:var(--text2);margin-top:6px;text-align:center;letter-spacing:0.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.kc-year{font-size:0.55rem;color:var(--text3);text-align:center;}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:160px 1fr 160px;min-height:auto;}
+  .hero-center{padding:3rem 2rem;}
+  .char-quote-text{font-size:0.75rem;}
+}
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .char-panel{display:none;}
+  .filmstrip{display:none;}
+  .hero-center{padding:4rem 2rem;}
+  .paths{grid-template-columns:1fr;}
+  .manifesto{grid-template-columns:1fr;padding:3rem 2rem;gap:2rem;}
+  .castings-wrap{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .add-wrap{grid-template-columns:1fr;}
+  .add-aside{display:none;}
+}
+@media(max-width:560px){
+  nav{padding:0 1rem;}
+  .hero h1{font-size:2.2rem;}
+  .c-card{grid-template-columns:1fr;}
+  .c-right{text-align:left;}
+  .fr{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="showPage('home')"><div class="logo-dot"></div>РОЛЬ</div>
+  <div class="nav-links">
+    <button class="nav-btn ghost" onclick="showPage('castings')">Кастинги</button>
+    <button class="nav-btn ghost" id="nav-prof" onclick="handleProfile()">Войти</button>
+    <button class="nav-btn ghost" onclick="openAI()" style="border-color:rgba(245,200,66,0.3);color:rgba(245,200,66,0.7);">AI</button>
+    <button class="nav-btn" onclick="showPage('add')">+ Разместить</button>
+  </div>
+</nav>
+
+<div class="ticker"><div class="ticker-track" id="tticker"></div></div>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page active">
+
+<div class="hero">
+  <div class="hero-scanlines"></div>
+
+  <!-- ПЛЁНКА ЛЕВАЯ -->
+  <div class="filmstrip filmstrip-left" id="film-left"></div>
+  <!-- ЛЕВАЯ ПАНЕЛЬ -->
+  <div class="char-panel char-panel-left" id="panel-left"></div>
+
+  <!-- ЦЕНТР -->
+  <div class="hero-center">
+    <div class="hero-camera" id="hero-camera">
+      <div style="position:relative;width:100%;max-width:min(780px,100%);margin:0 auto;">
+        <svg viewBox="0 0 520 400" width="100%" style="filter:drop-shadow(0 0 60px rgba(245,200,66,0.2)) drop-shadow(0 28px 80px rgba(0,0,0,0.9));animation:float 6s ease-in-out infinite;">
+          <defs>
+            <linearGradient id="camB" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#3a3a38"/><stop offset="100%" stop-color="#1a1a18"/></linearGradient>
+            <linearGradient id="hoodF" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#222220"/><stop offset="100%" stop-color="#0e0e0c"/></linearGradient>
+            <linearGradient id="hoodT" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2a2a28"/><stop offset="50%" stop-color="#1a1a18"/><stop offset="100%" stop-color="#0a0a08"/></linearGradient>
+            <linearGradient id="lensO" x1="0.2" y1="0.15" x2="0.8" y2="0.85"><stop offset="0%" stop-color="#4a4a48"/><stop offset="40%" stop-color="#2a2a28"/><stop offset="100%" stop-color="#0e0e0c"/></linearGradient>
+            <linearGradient id="glassI" x1="0.25" y1="0.2" x2="0.75" y2="0.8"><stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.9"/><stop offset="35%" stop-color="#050a10" stop-opacity="0.97"/><stop offset="100%" stop-color="#0a1520" stop-opacity="0.95"/></linearGradient>
+            <linearGradient id="glareI" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a8ab0" stop-opacity="0.5"/><stop offset="100%" stop-color="#2a5a80" stop-opacity="0"/></linearGradient>
+            <linearGradient id="topB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a4a48"/><stop offset="100%" stop-color="#2a2a28"/></linearGradient>
+            <linearGradient id="scrI" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5a5a58"/><stop offset="100%" stop-color="#2a2a28"/></linearGradient>
+            <linearGradient id="greenR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a4a2a" stop-opacity="0.65"/><stop offset="100%" stop-color="#0a2a14" stop-opacity="0"/></linearGradient>
+            <clipPath id="lensClip"><ellipse cx="250" cy="239" rx="44" ry="44"/></clipPath>
+          </defs>
+          <!-- штатив -->
+          <line x1="260" y1="355" x2="228" y2="384" stroke="#3a3a38" stroke-width="5" stroke-linecap="round"/>
+          <line x1="260" y1="355" x2="292" y2="384" stroke="#3a3a38" stroke-width="5" stroke-linecap="round"/>
+          <line x1="260" y1="355" x2="260" y2="386" stroke="#3a3a38" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="260" cy="355" rx="16" ry="6" fill="#2a2a28" stroke="#4a4a48" stroke-width="1"/>
+          <!-- корпус -->
+          <rect x="100" y="110" width="300" height="230" rx="6" fill="url(#camB)" stroke="#4a4a48" stroke-width="2"/>
+          <!-- уголки -->
+          <rect x="100" y="110" width="18" height="5" rx="1" fill="#5a5a58"/><rect x="100" y="110" width="5" height="18" rx="1" fill="#5a5a58"/>
+          <rect x="382" y="110" width="18" height="5" rx="1" fill="#5a5a58"/><rect x="395" y="110" width="5" height="18" rx="1" fill="#5a5a58"/>
+          <rect x="100" y="330" width="18" height="5" rx="1" fill="#5a5a58"/><rect x="100" y="317" width="5" height="18" rx="1" fill="#5a5a58"/>
+          <rect x="382" y="330" width="18" height="5" rx="1" fill="#5a5a58"/><rect x="395" y="317" width="5" height="18" rx="1" fill="#5a5a58"/>
+          <!-- ручка -->
+          <rect x="140" y="90" width="220" height="24" rx="5" fill="url(#topB)" stroke="#4a4a48" stroke-width="1"/>
+          <line x1="158" y1="92" x2="158" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="170" y1="92" x2="170" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="182" y1="92" x2="182" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="194" y1="92" x2="194" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="206" y1="92" x2="206" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="218" y1="92" x2="218" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="230" y1="92" x2="230" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="242" y1="92" x2="242" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="254" y1="92" x2="254" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="266" y1="92" x2="266" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="278" y1="92" x2="278" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="290" y1="92" x2="290" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="302" y1="92" x2="302" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="314" y1="92" x2="314" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="326" y1="92" x2="326" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="338" y1="92" x2="338" y2="112" stroke="#2a2a28" stroke-width="2.5"/><line x1="350" y1="92" x2="350" y2="112" stroke="#2a2a28" stroke-width="2.5"/>
+          <!-- IMAX надпись на корпусе -->
+          <text x="250" y="168" font-size="26" fill="#e8e8e4" font-family="Arial Black,sans-serif" text-anchor="middle" font-weight="900" letter-spacing="4" opacity="0.9">IMAX</text>
+          <text x="326" y="157" font-size="9" fill="#e8e8e4" font-family="Arial,sans-serif" opacity="0.6">®</text>
+          <!-- панель управления -->
+          <rect x="118" y="300" width="264" height="34" rx="3" fill="#161614" stroke="#3a3a38" stroke-width="1"/>
+          <rect x="128" y="308" width="24" height="9" rx="2" fill="#0a0a08" stroke="#4a4a48" stroke-width="0.5"/>
+          <text x="140" y="316" font-size="4.5" fill="#8a8a88" font-family="monospace" text-anchor="middle">POWER</text>
+          <rect x="158" y="308" width="24" height="9" rx="2" fill="#0a0a08" stroke="#4a4a48" stroke-width="0.5"/>
+          <text x="170" y="316" font-size="4.5" fill="#8a8a88" font-family="monospace" text-anchor="middle">IMAGE</text>
+          <circle cx="196" cy="312" r="3.5" fill="#1a4a1a" stroke="#2a6a2a" stroke-width="0.5"/>
+          <circle cx="208" cy="312" r="3.5" fill="#4a1a1a" stroke="#8a2a2a" stroke-width="0.5"/>
+          <text x="250" y="318" font-size="6" fill="#5a5a58" font-family="monospace" text-anchor="middle">IMAX</text>
+          <rect x="128" y="320" width="30" height="7" rx="2" fill="#0a0a08" stroke="#3a3a38" stroke-width="0.5"/>
+          <text x="143" y="326" font-size="4.5" fill="#6a6a68" font-family="monospace" text-anchor="middle">HEATER</text>
+          <rect x="164" y="320" width="22" height="7" rx="2" fill="#2a4a6a" stroke="#3a6a9a" stroke-width="0.5"/>
+          <text x="175" y="326" font-size="4.5" fill="#9abcde" font-family="monospace" text-anchor="middle">24v</text>
+          <!-- вентиляция -->
+          <rect x="108" y="210" width="30" height="3" rx="1" fill="#0a1220" stroke="#2a4060" stroke-width="0.3"/>
+          <rect x="108" y="218" width="30" height="3" rx="1" fill="#0a1220" stroke="#2a4060" stroke-width="0.3"/>
+          <rect x="108" y="226" width="30" height="3" rx="1" fill="#0a1220" stroke="#2a4060" stroke-width="0.3"/>
+          <rect x="108" y="234" width="30" height="3" rx="1" fill="#0a1220" stroke="#2a4060" stroke-width="0.3"/>
+          <!-- БЛЕНДА — трапеция сверху -->
+          <polygon points="103,114 397,114 374,180 126,180" fill="url(#hoodT)" stroke="#3a3a38" stroke-width="1.5"/>
+          <polygon points="103,114 397,114 397,122 103,122" fill="#3a3a38"/>
+          <polygon points="103,114 126,180 126,188 93,124" fill="#252524" stroke="#3a3a38" stroke-width="1"/>
+          <polygon points="397,114 374,180 374,188 407,124" fill="#252524" stroke="#3a3a38" stroke-width="1"/>
+          <!-- ФРОНТАЛЬНАЯ РАМКА БЛЕНДЫ -->
+          <rect x="126" y="178" width="248" height="122" rx="4" fill="url(#hoodF)" stroke="#3a3a38" stroke-width="2"/>
+          <rect x="138" y="190" width="224" height="98" rx="2" fill="#0a0a08" stroke="#2a2a28" stroke-width="1"/>
+          <!-- уголки рамки -->
+          <rect x="126" y="178" width="12" height="4" fill="#4a4a48"/><rect x="126" y="178" width="4" height="12" fill="#4a4a48"/>
+          <rect x="362" y="178" width="12" height="4" fill="#4a4a48"/><rect x="370" y="178" width="4" height="12" fill="#4a4a48"/>
+          <rect x="126" y="296" width="12" height="4" fill="#4a4a48"/><rect x="126" y="288" width="4" height="12" fill="#4a4a48"/>
+          <rect x="362" y="296" width="12" height="4" fill="#4a4a48"/><rect x="370" y="288" width="4" height="12" fill="#4a4a48"/>
+          <!-- болты -->
+          <circle cx="132" cy="185" r="3.5" fill="url(#scrI)" stroke="#5a5a58" stroke-width="0.5"/>
+          <line x1="130" y1="185" x2="134" y2="185" stroke="#0a0a08" stroke-width="1"/><line x1="132" y1="183" x2="132" y2="187" stroke="#0a0a08" stroke-width="1"/>
+          <circle cx="368" cy="185" r="3.5" fill="url(#scrI)" stroke="#5a5a58" stroke-width="0.5"/>
+          <line x1="366" y1="185" x2="370" y2="185" stroke="#0a0a08" stroke-width="1"/><line x1="368" y1="183" x2="368" y2="187" stroke="#0a0a08" stroke-width="1"/>
+          <circle cx="132" cy="293" r="3.5" fill="url(#scrI)" stroke="#5a5a58" stroke-width="0.5"/>
+          <line x1="130" y1="293" x2="134" y2="293" stroke="#0a0a08" stroke-width="1"/><line x1="132" y1="291" x2="132" y2="295" stroke="#0a0a08" stroke-width="1"/>
+          <circle cx="368" cy="293" r="3.5" fill="url(#scrI)" stroke="#5a5a58" stroke-width="0.5"/>
+          <line x1="366" y1="293" x2="370" y2="293" stroke="#0a0a08" stroke-width="1"/><line x1="368" y1="291" x2="368" y2="295" stroke="#0a0a08" stroke-width="1"/>
+          <!-- ОБЪЕКТИВ — все слои -->
+          <ellipse cx="250" cy="239" rx="76" ry="76" fill="#2a2a28" stroke="#4a4a48" stroke-width="2"/>
+          <ellipse cx="250" cy="239" rx="70" ry="70" fill="#1a1a18" stroke="#3a3a38" stroke-width="1"/>
+          <ellipse cx="250" cy="239" rx="62" ry="62" fill="url(#lensO)" stroke="#5a5a58" stroke-width="1.5"/>
+          <ellipse cx="250" cy="239" rx="53" ry="53" fill="#0e0e0c" stroke="#2a2a28" stroke-width="1"/>
+          <ellipse cx="250" cy="239" rx="46" ry="46" fill="url(#glassI)"/>
+          <ellipse cx="250" cy="239" rx="39" ry="39" fill="#030508" stroke="#0a1020" stroke-width="0.5" opacity="0.9"/>
+          <ellipse cx="250" cy="239" rx="30" ry="30" fill="#020408"/>
+          <ellipse cx="250" cy="239" rx="22" ry="22" fill="#010204"/>
+          <ellipse cx="250" cy="239" rx="20" ry="20" fill="url(#greenR)"/>
+          <!-- блик -->
+          <ellipse cx="224" cy="217" rx="13" ry="7" fill="url(#glareI)" transform="rotate(-25 224 217)" opacity="0.6"/>
+          <ellipse cx="219" cy="212" rx="6" ry="3.5" fill="#4a7a9a" opacity="0.35" transform="rotate(-25 219 212)"/>
+          <ellipse cx="216" cy="209" rx="3.5" ry="2" fill="#8ab8d8" opacity="0.5" transform="rotate(-25 216 209)"/>
+          <!-- золотой отблеск -->
+          <path d="M 220 260 Q 234 274 250 277 Q 266 274 280 260" stroke="#b89a20" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <!-- деления оправы -->
+          <line x1="250" y1="163" x2="250" y2="171" stroke="#5a5a58" stroke-width="1.5"/>
+          <line x1="250" y1="307" x2="250" y2="315" stroke="#5a5a58" stroke-width="1.5"/>
+          <line x1="174" y1="239" x2="182" y2="239" stroke="#5a5a58" stroke-width="1.5"/>
+          <line x1="318" y1="239" x2="326" y2="239" stroke="#5a5a58" stroke-width="1.5"/>
+          <!-- тень -->
+          <ellipse cx="260" cy="393" rx="130" ry="9" fill="#000000" opacity="0.3"/>
+        </svg>
+        <!-- СЪЁМОЧНАЯ КОМНАТА — люди вокруг камеры -->
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;">
+          <svg viewBox="0 0 920 520" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" style="position:absolute;inset:0;">
+            <defs>
+              <linearGradient id="fogB" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#070d1a" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#070d1a" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="fogL" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#070d1a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#070d1a" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="fogR" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stop-color="#070d1a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#070d1a" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- СВЕТОВИК — крайний левый -->
+            <g opacity="0.75">
+              <polygon points="18,42 72,42 62,88 28,88" fill="#2a2010" stroke="rgba(255,180,0,0.38)" stroke-width="2"/>
+              <path d="M45 88 Q200 270 390 330" stroke="rgba(255,210,60,0.06)" stroke-width="70" fill="none" stroke-linecap="round"/>
+              <line x1="28" y1="88" x2="12" y2="175" stroke="#2a2010" stroke-width="3.5"/>
+              <line x1="62" y1="88" x2="78" y2="175" stroke="#2a2010" stroke-width="3.5"/>
+              <line x1="45" y1="130" x2="45" y2="175" stroke="#2a2010" stroke-width="3.5"/>
+              <line x1="12" y1="175" x2="78" y2="175" stroke="#2a2010" stroke-width="3"/>
+              <!-- человек крупнее -->
+              <ellipse cx="72" cy="305" rx="24" ry="26" fill="#1e2028"/>
+              <path d="M50 328 Q72 323 94 328 L98 428 Q72 434 46 428Z" fill="#181820"/>
+              <path d="M50 342 Q26 328 18 305 Q8 210 16 175" stroke="#1e2028" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <line x1="58" y1="428" x2="52" y2="480" stroke="#181820" stroke-width="12" stroke-linecap="round"/>
+              <line x1="80" y1="428" x2="86" y2="480" stroke="#181820" stroke-width="12" stroke-linecap="round"/>
+              <text x="22" y="500" font-size="12" fill="rgba(245,200,66,0.52)" font-family="monospace" letter-spacing="1">СВЕТ</text>
+            </g>
+
+            <!-- ОПЕРАТОР — у левого края камеры -->
+            <g opacity="0.84">
+              <ellipse cx="92" cy="252" rx="22" ry="25" fill="#202828"/>
+              <path d="M72 275 Q92 270 112 275 L116 380 Q92 386 68 380Z" fill="#182018"/>
+              <!-- голова тянется к видоискателю вправо -->
+              <line x1="112" y1="265" x2="142" y2="292" stroke="#202828" stroke-width="14" stroke-linecap="round"/>
+              <!-- руки -->
+              <path d="M112 280 Q136 290 152 296" stroke="#202828" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <path d="M72 285 Q50 292 36 296" stroke="#202828" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <line x1="80" y1="380" x2="74" y2="440" stroke="#182018" stroke-width="12" stroke-linecap="round"/>
+              <line x1="102" y1="380" x2="108" y2="440" stroke="#182018" stroke-width="12" stroke-linecap="round"/>
+              <text x="50" y="462" font-size="12" fill="rgba(245,200,66,0.55)" font-family="monospace" letter-spacing="1">ОПЕРАТОР</text>
+            </g>
+
+            <!-- РЕЖИССЁР — справа -->
+            <g opacity="0.78">
+              <!-- монитор -->
+              <rect x="710" y="192" width="96" height="68" rx="5" fill="#06090f" stroke="rgba(245,200,66,0.4)" stroke-width="1.5"/>
+              <rect x="716" y="198" width="84" height="56" rx="3" fill="#020408"/>
+              <rect x="716" y="198" width="84" height="56" rx="3" fill="#142040" opacity="0.35"/>
+              <polyline points="720,224 728,214 736,228 744,208 752,224 760,218 768,232 776,214 784,224 792,220 800,230 806,224"
+                fill="none" stroke="rgba(245,200,66,0.62)" stroke-width="1.5"/>
+              <line x1="758" y1="260" x2="758" y2="300" stroke="#252520" stroke-width="5"/>
+              <!-- кресло -->
+              <rect x="724" y="318" width="68" height="40" rx="7" fill="#120f0a" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <rect x="716" y="358" width="84" height="10" rx="4" fill="#120f0a"/>
+              <!-- человек -->
+              <ellipse cx="800" cy="298" rx="22" ry="24" fill="#252020"/>
+              <path d="M780 320 Q800 315 820 320 L823 360 Q800 366 777 360Z" fill="#18141a"/>
+              <path d="M780 334 Q756 341 744 337" stroke="#18141a" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <line x1="786" y1="360" x2="780" y2="412" stroke="#18141a" stroke-width="12" stroke-linecap="round"/>
+              <line x1="810" y1="360" x2="816" y2="412" stroke="#18141a" stroke-width="12" stroke-linecap="round"/>
+              <text x="710" y="434" font-size="12" fill="rgba(245,200,66,0.52)" font-family="monospace" letter-spacing="1">РЕЖИССЁР</text>
+            </g>
+
+            <!-- ЗВУКООПЕРАТОР — крайний правый -->
+            <g opacity="0.70">
+              <!-- бум над камерой -->
+              <line x1="882" y1="72" x2="490" y2="148" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+              <ellipse cx="490" cy="153" rx="16" ry="7" fill="#252528" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" transform="rotate(-10,490,153)"/>
+              <path d="M882 72 Q898 100 900 130" stroke="#181818" stroke-width="2.5" stroke-dasharray="5 5" fill="none" opacity="0.5"/>
+              <!-- человек -->
+              <ellipse cx="862" cy="192" rx="20" ry="22" fill="#1e2028"/>
+              <path d="M844 212 Q862 207 880 212 L883 302 Q862 308 841 302Z" fill="#181828"/>
+              <path d="M846 222 Q838 180 834 148 Q848 108 882 72" stroke="#1e2028" stroke-width="10" stroke-linecap="round" fill="none"/>
+              <line x1="850" y1="302" x2="844" y2="360" stroke="#181828" stroke-width="12" stroke-linecap="round"/>
+              <line x1="868" y1="302" x2="874" y2="360" stroke="#181828" stroke-width="12" stroke-linecap="round"/>
+              <text x="828" y="382" font-size="12" fill="rgba(245,200,66,0.50)" font-family="monospace" letter-spacing="1">ЗВУК</text>
+            </g>
+
+            <!-- ХЛОПУШКА — сверху по центру -->
+            <g opacity="0.70">
+              
+              <rect x="430" y="14" width="88" height="62" rx="4" fill="#dcdcd4" stroke="#2a2a28" stroke-width="2"/>
+              <rect x="430" y="14" width="88" height="19" rx="3" fill="#181818"/>
+              <line x1="447" y1="14" x2="441" y2="33" stroke="#dcdcd4" stroke-width="6"/>
+              <line x1="463" y1="14" x2="457" y2="33" stroke="#dcdcd4" stroke-width="6"/>
+              <line x1="479" y1="14" x2="473" y2="33" stroke="#dcdcd4" stroke-width="6"/>
+              <line x1="495" y1="14" x2="489" y2="33" stroke="#dcdcd4" stroke-width="6"/>
+              <line x1="511" y1="14" x2="505" y2="33" stroke="#dcdcd4" stroke-width="6"/>
+              <text x="440" y="54" font-size="9" fill="#181818" font-family="monospace" font-weight="bold">РОЛЬ</text>
+              <text x="436" y="68" font-size="8" fill="#333" font-family="monospace">ДУБЛЬ 1</text>
+            </g>
+
+            <!-- Туман -->
+            <rect x="0" y="430" width="920" height="90" fill="url(#fogB)"/>
+            <rect x="0" y="0" width="95" height="520" fill="url(#fogL)"/>
+            <rect x="825" y="0" width="95" height="520" fill="url(#fogR)"/>
+          </svg>
+        </div>
+
+        <!-- НАДПИСЬ: три слоя — кикер, строка "твоя следующая роль", "здесь" в центре линзы -->
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;">
+
+          <!-- "Твоя следующая роль" — выше центра линзы -->
+          <div style="position:absolute;left:50%;top:59.75%;transform:translate(-50%,-250%);text-align:center;width:88%;">
+            <div style="font-size:0.58rem;letter-spacing:0.28em;color:rgba(245,200,66,0.65);text-transform:uppercase;margin-bottom:0.55rem;font-family:var(--sans);">Москва · Кастинги · Актёры</div>
+            <div style="font-family:var(--font);font-size:clamp(1.4rem,3.2vw,2.2rem);font-weight:400;line-height:1.1;color:#e8f0ff;text-shadow:0 0 12px rgba(0,0,0,1),0 2px 30px rgba(0,0,0,0.99);">
+              Твоя следующая <em style="font-style:italic;color:#f5c842;text-shadow:0 0 25px rgba(245,200,66,0.6),0 0 8px rgba(0,0,0,1);">роль</em>
+            </div>
+          </div>
+
+          <!-- "ЗДЕСЬ" — точно в центр объектива -->
+          <div style="position:absolute;left:50%;top:59.75%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;">
+            <span style="font-family:var(--font);font-size:clamp(2rem,4.5vw,3.2rem);font-weight:400;font-style:italic;color:#f5c842;text-shadow:0 0 40px rgba(245,200,66,0.8),0 0 80px rgba(245,200,66,0.3),0 0 10px rgba(0,0,0,1);letter-spacing:0.1em;">здесь</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <p class="hero-sub" style="margin:0.1rem 0 0.3rem;font-size:0.76rem;position:relative;z-index:5;">Один сайт. Все кастинги. Без агентов.</p>
+    <div class="cta-group" style="position:relative;z-index:5;">
+      <button class="btn btn-primary" onclick="showPage('castings')">Ищу роль</button>
+      <button class="btn btn-outline" onclick="showPage('add')">Ищу актёра</button>
+    </div>
+    <button class="btn-ghost" onclick="openSoul()" style="position:relative;z-index:5;">самое важное</button>
+  </div>
+
+  <!-- ПРАВАЯ ПАНЕЛЬ -->
+  <div class="char-panel char-panel-right" id="panel-right"></div>
+  <!-- ПЛЁНКА ПРАВАЯ -->
+  <div class="filmstrip filmstrip-right" id="film-right"></div>
+</div>
+
+<!-- МОДАЛ «СУТЬ» -->
+<div class="soul-overlay" id="soul-overlay" onclick="closeSoulClick(event)">
+  <div class="soul-modal">
+    <button class="soul-close" onclick="closeSoul()">ESC / закрыть</button>
+    <div class="soul-kicker">Зачем всё это</div>
+    <div class="soul-body">
+      Люди приходят в театр и кино не за развлечением.<br>
+      Они приходят, чтобы <strong>узнать себя</strong> в ком-то другом.<br><br>
+      Чтобы увидеть, что их боль — не уникальна.<br>
+      Что их радость — не случайна.<br>
+      Что они — <strong>не одни</strong>.<br><br>
+      Ты выходишь перед камерой или на сцену — и на несколько минут даришь кому-то в зале это чувство.<br>
+      Вот за что ты борешься. Не за роль. <strong>За связь между людьми.</strong>
+    </div>
+    <div class="soul-quotes">
+      <div class="soul-q"><p>Театр — это место, где мы договариваемся быть честными вместе.</p><cite>— Питер Брук</cite></div>
+      <div class="soul-q"><p>Кино — это зеркало, в котором общество видит себя.</p><cite>— Андрей Тарковский</cite></div>
+      <div class="soul-q"><p>Я плачу не потому что грустно. Я плачу потому что наконец кто-то понял.</p><cite>— зритель после спектакля</cite></div>
+    </div>
+  </div>
+</div>
+
+<div class="char-strip"><div class="char-track" id="tchars"></div></div>
+
+<div class="paths">
+  <div class="path" onclick="showPage('castings')">
+    <div class="path-bg">А</div>
+    <div class="path-label">Актёр</div>
+    <div class="path-title">Ищу роль</div>
+    <div class="path-desc">Фильтруй по типажу, возрасту, оплате. Откликайся в один клик — режиссёр получит твой профиль напрямую.</div>
+    <div class="path-cta">Смотреть кастинги →</div>
+  </div>
+  <div class="path" onclick="showPage('add')">
+    <div class="path-bg">Р</div>
+    <div class="path-label">Кастинг-директор</div>
+    <div class="path-title">Ищу актёра</div>
+    <div class="path-desc">Опубликуй кастинг — сотни актёров Москвы увидят его. Без посредников, без агентских комиссий.</div>
+    <div class="path-cta">Разместить кастинг →</div>
+  </div>
+</div>
+
+<div class="manifesto">
+  <div>
+    <div class="m-kicker">Зачем это всё</div>
+    <p class="m-text">Люди приходят в кино, чтобы <strong>почувствовать себя живыми</strong>.<br><br>
+    Ты выходишь перед камерой — и становишься кем-то, кем никогда не был. Это не обман. Это <strong>самая честная вещь на свете</strong>.<br><br>
+    РОЛЬ — место, где <strong>начинается история</strong>.</p>
+  </div>
+  <div id="meme-slider" style="position:relative;overflow:hidden;border-radius:8px;"></div>
+</div>
+
+
+<div class="kiosk">
+  <div class="kiosk-label">Кино, которое изменило всё</div>
+  <div class="kiosk-track" id="kiosk-track"></div>
+</div>
+
+</div><!-- /home -->
+
+<!-- ═══ CASTINGS ═══ -->
+<div id="page-castings" class="page">
+<div class="page-inner">
+  <div class="page-title">Открытые кастинги</div>
+  <div class="fq">«Каждый может стать кем угодно.» <span>— Рататуй, 2007</span></div>
+  <div class="castings-wrap">
+    <div>
+      <div class="filters">
+        <button class="f-btn active" onclick="applyF('all',this)">Все</button>
+        <button class="f-btn" onclick="applyF('кино',this)">Кино</button>
+        <button class="f-btn" onclick="applyF('реклама',this)">Реклама</button>
+        <button class="f-btn" onclick="applyF('сериал',this)">Сериал</button>
+        <button class="f-btn" onclick="applyF('театр',this)">Театр</button>
+        <button class="f-btn" onclick="applyF('paid',this)">С оплатой</button>
+      </div>
+      <div class="castings-grid" id="clist"></div>
+      <div class="empty" id="cempty" style="display:none;">«Ничего не найдено. Но это не конец истории.»</div>
+    </div>
+    <div class="sidebar">
+      <div class="sw" id="sw-rod"></div>
+      <div class="sw">
+        <div class="sw-label">Слова о профессии</div>
+        <div class="sw-q">"Ты никогда не сыграешь плохо, если ты честен."</div>
+        <div class="sw-c">— Станиславский</div>
+        <hr class="sw-hr">
+        <div class="sw-q">"Лучшие моменты на сцене — когда забываешь, что играешь."</div>
+        <div class="sw-c">— Мерил Стрип</div>
+        <hr class="sw-hr">
+        <div class="sw-q">"Актёр — это человек, который умеет слушать."</div>
+        <div class="sw-c">— Михаил Чехов</div>
+      </div>
+      <div class="sw">
+        <div class="sw-label">Знал ли ты</div>
+        <p style="font-size:0.78rem;color:var(--text2);line-height:1.65;">Хит Леджер получил «Оскар» посмертно за роль второго плана. Энтони Хопкинс сыграл Ганнибала Лектора всего <b style="color:var(--text);">16 минут</b> — и забрал главный приз.</p>
+        <hr class="sw-hr">
+        <p style="font-family:var(--font);font-style:italic;font-size:0.75rem;color:var(--text3);">Размер роли — не размер вклада.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ ADD ═══ -->
+<div id="page-add" class="page">
+<div class="add-wrap">
+  <div>
+    <div style="margin-bottom:2rem;">
+      <div class="page-title">Разместить кастинг</div>
+      <p style="font-size:0.87rem;color:var(--text2);margin-top:0.4rem;">Заявка проходит модерацию — обычно до 24 часов.</p>
+      <div class="fq" style="margin-top:0.4rem;">«Хорошему актёру не нужен реквизит — только хорошая роль.» <span>— Билли Уайлдер</span></div>
+    </div>
+    <div class="fg"><label>НАЗВАНИЕ РОЛИ / ПРОЕКТА</label><input type="text" id="f-title" placeholder="Главная роль в короткометражке «Тишина»"></div>
+    <div class="fr">
+      <div class="fg"><label>ТИП ПРОЕКТА</label><select id="f-type"><option value="кино">Кино</option><option value="сериал">Сериал</option><option value="реклама">Реклама</option><option value="театр">Театр</option><option value="другое">Другое</option></select></div>
+      <div class="fg"><label>РОЛЬ</label><input type="text" id="f-role" placeholder="Главная / второй план / эпизод"></div>
+    </div>
+    <div class="fg"><label>ОПИСАНИЕ</label><textarea id="f-desc" placeholder="О проекте и роли — атмосфера, характер персонажа..."></textarea></div>
+    <div class="fg"><label>ТРЕБОВАНИЯ К АКТЁРУ</label><textarea id="f-req" placeholder="Возраст, внешность, опыт, особые навыки..." style="min-height:60px;"></textarea></div>
+    <div class="fr">
+      <div class="fg"><label>ПОЛ</label><select id="f-gender"><option value="любой">Любой</option><option value="м">Мужской</option><option value="ж">Женский</option></select></div>
+      <div class="fg"><label>ВОЗРАСТ (ОТ — ДО)</label><div style="display:flex;gap:0.5rem;"><input type="number" id="f-amin" placeholder="18" min="14" max="80" style="width:50%;"><input type="number" id="f-amax" placeholder="35" min="14" max="80" style="width:50%;"></div></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>ОПЛАТА</label><input type="text" id="f-pay" placeholder="5 000 ₽ / день или «без оплаты»"></div>
+      <div class="fg"><label>ДЕДЛАЙН</label><input type="date" id="f-dl"></div>
+    </div>
+    <div class="fg"><label>КАК СВЯЗАТЬСЯ</label><input type="text" id="f-contact" placeholder="@director или casting@studio.ru"></div>
+    <div class="fg"><label>ЛОКАЦИЯ</label><input type="text" id="f-loc" value="Москва"></div>
+    <button class="fs" onclick="addCasting()">Отправить заявку</button>
+    <div class="fm" id="add-msg"></div>
+  </div>
+  <div class="add-aside">
+    <h4>Как написать хорошее объявление</h4>
+    <div class="tip"><strong>Название</strong> — конкретно. «Главная роль в психодраме» лучше, чем «актёры нужны».</div>
+    <div class="tip"><strong>Описание</strong> — дай почувствовать атмосферу. Актёры выбирают проекты сердцем.</div>
+    <div class="tip"><strong>Требования</strong> — пиши честно. Лучше меньше откликов, но точнее попадание.</div>
+    <div class="tip"><strong>Оплата</strong> — укажи, даже если «без оплаты». Это уважение к времени человека.</div>
+    <div class="aside-quote">"Casting is everything. Get the right people and you're halfway there."<br><span style="font-size:0.68rem;color:var(--text3);">— David Fincher</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PROFILE ═══ -->
+<div id="page-profile" class="page">
+  <div class="prof-wrap"><div id="prof-body"></div></div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-ov" id="auth-modal" onclick="mClose(event,'auth-modal')">
+<div class="modal" onclick="event.stopPropagation()">
+  <button class="mc" onclick="mById('auth-modal')">✕</button>
+  <div class="auth-tabs">
+    <button class="at active" id="at-in" onclick="authTab('in')">Войти</button>
+    <button class="at" id="at-up" onclick="authTab('up')">Регистрация</button>
+  </div>
+  <div id="auth-in">
+    <div class="fg"><label>EMAIL</label><input type="email" id="l-email" placeholder="you@mail.ru"></div>
+    <div class="fg"><label>ПАРОЛЬ</label><input type="password" id="l-pass" placeholder="••••••••"></div>
+    <button class="fs" onclick="doLogin()">Войти</button>
+    <div class="fm" id="l-msg"></div>
+  </div>
+  <div id="auth-up" style="display:none;">
+    <div class="fg"><label>ИМЯ</label><input type="text" id="r-name" placeholder="Алексей Волков"></div>
+    <div class="fg"><label>EMAIL</label><input type="email" id="r-email" placeholder="you@mail.ru"></div>
+    <div class="fg"><label>ПАРОЛЬ</label><input type="password" id="r-pass" placeholder="Минимум 6 символов"></div>
+    <div class="fr">
+      <div class="fg"><label>ПОЛ</label><select id="r-gender"><option value="м">Мужской</option><option value="ж">Женский</option></select></div>
+      <div class="fg"><label>ВОЗРАСТ</label><input type="number" id="r-age" placeholder="24" min="14" max="80"></div>
+    </div>
+    <div class="fg"><label>ТИПАЖ</label><select id="r-typage"><option value="славянский">Славянский</option><option value="восточный">Восточный</option><option value="европейский">Европейский</option><option value="кавказский">Кавказский</option><option value="другой">Другой</option></select></div>
+    <div class="fg"><label>ОБРАЗОВАНИЕ / ТЕАТРАЛЬНАЯ ШКОЛА</label><input type="text" id="r-edu" placeholder="ГИТИС, 2 курс"></div>
+    <div class="fr">
+      <div class="fg"><label>РОСТ (СМ)</label><input type="number" id="r-h" placeholder="178"></div>
+      <div class="fg"><label>ТЕЛЕФОН (опц.)</label><input type="tel" id="r-phone" placeholder="+7 ..."></div>
+    </div>
+    <button class="fs" onclick="doReg()">Создать аккаунт</button>
+    <div class="fm" id="r-msg"></div>
+  </div>
+</div>
+</div>
+
+<!-- APPLY MODAL -->
+<div class="modal-ov" id="apply-modal" onclick="mClose(event,'apply-modal')">
+<div class="modal" onclick="event.stopPropagation()" style="max-width:440px;">
+  <button class="mc" onclick="mById('apply-modal')">✕</button>
+  <h3 id="am-title">Подать заявку</h3>
+  <div id="am-body"></div>
+  <button class="fs" id="am-btn" onclick="doApply()" style="margin-top:1rem;">Подтвердить заявку</button>
+  <div class="fm" id="am-msg"></div>
+</div>
+</div>
+
+<script>
+// Фабрика SVG-силуэтов по цвету — чтобы не повторять код для каждого
+function mkSvg(id,c,shape='m'){
+  const r=`rgba(${parseInt(c.slice(1,3),16)},${parseInt(c.slice(3,5),16)},${parseInt(c.slice(5,7),16)},0.3)`;
+  const grad=`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c}" stop-opacity="0.78"/><stop offset="100%" stop-color="${c}" stop-opacity="0.12"/></linearGradient></defs>`;
+  const glow=`filter:drop-shadow(0 0 28px ${r})`;
+  const head=`<ellipse cx="100" cy="52" rx="30" ry="34" fill="url(#g${id})" opacity="0.92"/>
+    <ellipse cx="87" cy="47" rx="7" ry="8" fill="rgba(255,255,255,0.13)"/>
+    <ellipse cx="113" cy="47" rx="7" ry="8" fill="rgba(255,255,255,0.13)"/>`;
+
+  const bodies={
+    // Мужской — прямой силуэт
+    m:`<rect x="74" y="84" width="52" height="80" rx="5" fill="url(#g${id})" opacity="0.85"/>
+      <rect x="52" y="90" width="22" height="58" rx="5" fill="url(#g${id})" opacity="0.6"/>
+      <rect x="126" y="90" width="22" height="58" rx="5" fill="url(#g${id})" opacity="0.6"/>
+      <rect x="80" y="162" width="19" height="82" rx="5" fill="url(#g${id})" opacity="0.7"/>
+      <rect x="101" y="162" width="19" height="82" rx="5" fill="url(#g${id})" opacity="0.7"/>`,
+    // Женский — юбка
+    f:`<path d="M73 84 Q100 78 127 84 L138 190 Q100 198 62 190 Z" fill="url(#g${id})" opacity="0.85"/>
+      <path d="M62 190 Q68 235 66 282" stroke="url(#g${id})" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M138 190 Q132 235 134 282" stroke="url(#g${id})" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M56 90 Q42 140 46 182" stroke="url(#g${id})" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.62"/>
+      <path d="M144 90 Q158 140 154 182" stroke="url(#g${id})" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.62"/>`,
+    // Плащ / накидка
+    cape:`<path d="M68 84 Q100 78 132 84 L148 180 Q100 170 52 180 Z" fill="url(#g${id})" opacity="0.8"/>
+      <rect x="78" y="168" width="18" height="80" rx="5" fill="url(#g${id})" opacity="0.68"/>
+      <rect x="104" y="168" width="18" height="80" rx="5" fill="url(#g${id})" opacity="0.68"/>
+      <path d="M52 180 Q38 220 36 280" stroke="url(#g${id})" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <path d="M148 180 Q162 220 164 280" stroke="url(#g${id})" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.5"/>`,
+    // Доспехи / массивный
+    armor:`<rect x="68" y="82" width="64" height="88" rx="8" fill="url(#g${id})" opacity="0.88"/>
+      <rect x="44" y="86" width="26" height="64" rx="6" fill="url(#g${id})" opacity="0.65"/>
+      <rect x="130" y="86" width="26" height="64" rx="6" fill="url(#g${id})" opacity="0.65"/>
+      <rect x="76" y="168" width="22" height="80" rx="6" fill="url(#g${id})" opacity="0.72"/>
+      <rect x="102" y="168" width="22" height="80" rx="6" fill="url(#g${id})" opacity="0.72"/>
+      <rect x="68" y="82" width="64" height="12" rx="4" fill="${c}" opacity="0.45"/>`,
+  };
+
+  const crown=shape==='hamlet'?`<path d="M70 28 Q100 10 130 28" stroke="${c}" stroke-width="1" fill="none" opacity="0.5"/><circle cx="100" cy="14" r="6" fill="${c}" opacity="0.6"/>`:
+              shape==='queen'?`<path d="M76 28 Q100 16 124 28 Q118 4 100 2 Q82 4 76 28" fill="${c}" opacity="0.52"/>`:
+              shape==='mask'?`<rect x="68" y="30" width="64" height="20" rx="10" fill="${c}" opacity="0.35"/>`:
+              shape==='hood'?`<path d="M72 52 Q66 20 100 8 Q134 20 128 52" fill="${c}" opacity="0.3"/>`:
+              '';
+
+  const bodyKey=['m','f','cape','armor'].includes(shape)?shape:
+                shape==='hamlet'?'cape':shape==='queen'?'f':shape==='hood'?'m':'m';
+
+  return `<svg viewBox="0 0 200 340" width="100%" style="max-width:200px;${glow}">${grad}${head}${bodies[bodyKey]||bodies.m}${crown}</svg>`;
+}
+
+// ═══ 50 персонажей: театр, литература, мировое кино, сериалы ═══
+const CHARS_LEFT=[
+  // ── Античность ──
+  {name:"Антигона",        film:"Софокл · 441 до н.э.",           quote:"Я рождена любить, а не ненавидеть.",                                 svg:mkSvg('L00','#c0392b','queen')},
+  {name:"Медея",           film:"Еврипид · 431 до н.э.",          quote:"Я знаю, что делаю зло — но страсть сильнее разума.",                 svg:mkSvg('L01','#9b59b6','queen')},
+  {name:"Царь Эдип",       film:"Софокл · 429 до н.э.",           quote:"Я сын Судьбы — и она не из тех, кто меня унизит.",                  svg:mkSvg('L02','#d4a017','armor')},
+  // ── Шекспир ──
+  {name:"Гамлет",          film:"Шекспир · 1603",                 quote:"Быть или не быть — вот в чём вопрос.",                              svg:mkSvg('L03','#7b68ee','hamlet')},
+  {name:"Отелло",          film:"Шекспир · 1604",                 quote:"Она меня за муки полюбила, а я её — за состраданье к ним.",         svg:mkSvg('L04','#2c3e50','armor')},
+  {name:"Яго",             film:"Шекспир · Отелло",              quote:"Я не тот, кем кажусь.",                                             svg:mkSvg('L05','#1a1a2e','cape')},
+  {name:"Ромео",           film:"Шекспир · 1597",                 quote:"Роза пахнет розой, хоть розой назови её, хоть нет.",                svg:mkSvg('L06','#e74c3c','m')},
+  {name:"Шейлок",          film:"Шекспир · Венецианский купец",  quote:"Разве у меня нет глаз? Разве нет рук, органов, чувств?",            svg:mkSvg('L07','#c8a84b','m')},
+  // ── Мировая драматургия ──
+  {name:"Фауст",           film:"Гёте · 1808",                    quote:"Остановись, мгновенье — ты прекрасно!",                            svg:mkSvg('L08','#e07b39','cape')},
+  {name:"Сирано",          film:"Ростан · 1897",                  quote:"Моя душа в каждой строчке — а лицо спрятано.",                     svg:mkSvg('L09','#c8a84b','cape')},
+  {name:"Воццек",          film:"Бюхнер · 1836",                  quote:"Мы бедные люди. У нас нет добродетели.",                           svg:mkSvg('L10','#4a7fb5','m')},
+  {name:"Бланш Дюбуа",     film:"Т. Уильямс · Трамвай, 1947",    quote:"Я всегда зависела от доброты незнакомцев.",                        svg:mkSvg('L11','#e8c4b8','f')},
+  {name:"Уилли Ломан",     film:"Миллер · Смерть коммивояжёра",   quote:"Внимание должно быть уделено. Человек — не кусок фрукта.",         svg:mkSvg('L12','#7f8c8d','m')},
+  {name:"Нора Хельмер",    film:"Ибсен · Кукольный дом, 1879",   quote:"Я должна попытаться понять саму себя.",                            svg:mkSvg('L13','#27ae60','queen')},
+  {name:"Хедда Габлер",    film:"Ибсен · 1891",                   quote:"Я хочу власти — хоть раз — над чужой судьбой.",                   svg:mkSvg('L14','#8e44ad','f')},
+  {name:"Дон Жуан",        film:"Мольер · 1665",                  quote:"Непостоянство — не порок. Это добродетель сильного.",              svg:mkSvg('L15','#e74c3c','cape')},
+  {name:"Тартюф",          film:"Мольер · 1664",                  quote:"Небо меня обязало заботиться о вашем спасении.",                   svg:mkSvg('L16','#2c3e50','cape')},
+  // ── Русская литература ──
+  {name:"Раскольников",    film:"Достоевский · Преступление, 1866",quote:"Тварь ли я дрожащая или право имею?",                            svg:mkSvg('L17','#e07b39','m')},
+  {name:"Мастер",          film:"Булгаков · Мастер и Маргарита",  quote:"Трусость — самый главный порок.",                                 svg:mkSvg('L18','#c8b882','cape')},
+  {name:"Остап Бендер",    film:"Ильф и Петров · 1928",           quote:"Заграница нам поможет.",                                          svg:mkSvg('L19','#f39c12','cape')},
+  {name:"Раневская",       film:"Чехов · Вишнёвый сад, 1904",     quote:"О, моё детство, чистота моя! В этой детской я спала.",            svg:mkSvg('L20','#f39c12','f')},
+  {name:"Нина Заречная",   film:"Чехов · Чайка, 1896",            quote:"Надо уметь терпеть. Неси свой крест и веруй.",                    svg:mkSvg('L21','#e8d5c0','f')},
+  {name:"Сальери",         film:"Пушкин · Моцарт и Сальери",     quote:"Все говорят: нет правды на земле. Но правды нет и выше.",         svg:mkSvg('L22','#8e44ad','m')},
+  {name:"Дон Кихот",       film:"Сервантес · 1605",               quote:"Лучше плохой мир, чем хорошая война.",                            svg:mkSvg('L23','#d4a017','armor')},
+  {name:"Грушницкий",      film:"Лермонтов · Герой нашего времени",quote:"Я понял тебя — и прощаю.",                                      svg:mkSvg('L24','#3498db','m')},
+];
+
+const CHARS_RIGHT=[
+  // ── Золотой Голливуд ──
+  {name:"Чарли Чаплин",    film:"Огни большого города, 1931",     quote:"Жизнь — трагедия крупным планом и комедия в общем.",              svg:mkSvg('R00','#bdc3c7','m')},
+  {name:"Скарлетт О'Хара", film:"Унесённые ветром, 1939",        quote:"Бог свидетель — я никогда больше не буду голодать.",              svg:mkSvg('R01','#e74c3c','f')},
+  {name:"Норма Дезмонд",   film:"Сансет Бульвар, 1950",          quote:"Я всё ещё велика. Это кино стало маленьким.",                     svg:mkSvg('R02','#f39c12','f')},
+  {name:"Холден Колфилд",  film:"Сэлинджер · Над пропастью, 1951",quote:"Взрослые никогда не спрашивают, как ты себя чувствуешь.",        svg:mkSvg('R03','#3498db','m')},
+  // ── Авторское кино ──
+  {name:"Сталкер",         film:"Тарковский · 1979",              quote:"Пусть исполнится то, что задумано. Пусть они поверят.",           svg:mkSvg('R04','#7f8c8d','cape')},
+  {name:"Антонио Сальери", film:"Формэн · Амадей, 1984",         quote:"Покровитель посредственности — вот моя роль.",                   svg:mkSvg('R05','#8e44ad','m')},
+  {name:"Жанна д'Арк",     film:"Дрейер · Страсти Жанны, 1928",  quote:"Я не боюсь. Я рождена для этого.",                               svg:mkSvg('R06','#e8d5c0','f')},
+  // ── Криминальное / Триллер ──
+  {name:"Вито Корлеоне",   film:"Крёстный отец, Коппола 1972",   quote:"Я сделаю ему предложение, от которого невозможно отказаться.",    svg:mkSvg('R07','#2c3e50','armor')},
+  {name:"Ганнибал Лектор", film:"Молчание ягнят, 1991",          quote:"Вежливость — это контракт с человечеством.",                     svg:mkSvg('R08','#8e44ad','m')},
+  {name:"Антон Чигур",     film:"Старикам здесь не место, 2007", quote:"Ты не можешь остановить то, что движется.",                      svg:mkSvg('R09','#1abc9c','m')},
+  {name:"Тайлер Дёрден",   film:"Бойцовский клуб, Финчер 1999",  quote:"То, чем ты владеешь, в конце концов владеет тобой.",            svg:mkSvg('R10','#e74c3c','m')},
+  {name:"Патрик Бейтман",  film:"Американский психопат, 2000",   quote:"Я просто хочу, чтобы моя жизнь имела смысл.",                    svg:mkSvg('R11','#2c3e50','m')},
+  // ── Культовые образы ──
+  {name:"Джокер",          film:"Джокер · Феникс, 2019",         quote:"Худшее — когда никто не воспринимает тебя всерьёз.",              svg:mkSvg('R12','#6ab04c','cape')},
+  {name:"Форрест Гамп",    film:"Земекис · 1994",                 quote:"Жизнь как коробка конфет — никогда не знаешь, что попадётся.",   svg:mkSvg('R13','#3498db','m')},
+  {name:"Эми Данн",        film:"Исчезнувшая · Финчер, 2014",    quote:"Я — Крутая Девчонка. И она мне нравится.",                       svg:mkSvg('R14','#e8c4b8','f')},
+  // ── Сериалы ──
+  {name:"Уолтер Уайт",     film:"Во все тяжкие · 2008–2013",     quote:"Я не в опасности — я сам и есть опасность.",                     svg:mkSvg('R15','#e74c3c','m')},
+  {name:"Тони Сопрано",    film:"Клан Сопрано · 1999–2007",      quote:"Каждый раз, думая, что вышел — они втягивают обратно.",          svg:mkSvg('R16','#2c3e50','armor')},
+  {name:"Дейенерис",       film:"Игра престолов · 2011–2019",    quote:"Я не хочу быть королевой теней. Я хочу настоящего.",             svg:mkSvg('R17','#c8b882','queen')},
+  {name:"Дон Дрейпер",     film:"Безумцы · Mad Men, 2007–2015",  quote:"Если тебя не устраивает разговор — смени его.",                 svg:mkSvg('R18','#2c3e50','m')},
+  // ── Мировая литература ──
+  {name:"Эмма Бовари",     film:"Флобер · Мадам Бовари, 1857",   quote:"Я мечтала о большем. Жизнь оказалась меньше.",                   svg:mkSvg('R19','#e8c4b8','f')},
+  {name:"Анна Каренина",   film:"Толстой · 1877",                 quote:"Всё смешалось в доме Облонских.",                                svg:mkSvg('R20','#e74c3c','f')},
+  {name:"Грегор Замза",    film:"Кафка · Превращение, 1915",      quote:"Проснувшись однажды утром, он обнаружил, что превратился.",      svg:mkSvg('R21','#7f8c8d','m')},
+  {name:"Джей Гэтсби",     film:"Фицджеральд · Великий Гэтсби",  quote:"Я видел будущее. Оно ещё впереди.",                              svg:mkSvg('R22','#c8a84b','cape')},
+  {name:"Оливер Твист",    film:"Диккенс · 1838",                 quote:"Пожалуйста, сэр, я хочу ещё.",                                  svg:mkSvg('R23','#7f8c8d','m')},
+  {name:"Король Лир",      film:"Шекспир · 1606",                 quote:"Неблагодарные дети — острее змеиного зуба.",                    svg:mkSvg('R24','#95a5a6','armor')},
+  {name:"Леди Макбет",     film:"Шекспир · 1606",                 quote:"Смыть это пятно невозможно.",                                   svg:mkSvg('R25','#e74c3c','queen')},
+];
+
+// ─── ТЕАТР / КИНО ПОТОКИ ───
+
+
+// ═══ SVG ИЛЛЮСТРАЦИИ ДЛЯ КАРТОЧЕК ═══
+const CARD_ART={
+  // ТЕАТР — персонажи
+  hamlet:`<svg viewBox="0 0 160 200" width="120" height="150" style="opacity:0.85;">
+    <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7b68ee" stop-opacity="0.8"/><stop offset="100%" stop-color="#3a3060" stop-opacity="0.1"/></linearGradient></defs>
+    <ellipse cx="80" cy="45" rx="28" ry="32" fill="url(#hg)"/>
+    <ellipse cx="70" cy="40" rx="7" ry="8" fill="rgba(255,255,255,0.12)"/>
+    <ellipse cx="90" cy="40" rx="7" ry="8" fill="rgba(255,255,255,0.12)"/>
+    <path d="M58 22 Q80 8 102 22" stroke="#7b68ee" stroke-width="1" fill="none" opacity="0.6"/>
+    <circle cx="80" cy="10" r="5" fill="#7b68ee" opacity="0.6"/>
+    <path d="M60 75 Q80 68 100 75 L106 145 Q80 152 54 145Z" fill="url(#hg)" opacity="0.85"/>
+    <rect x="40" y="80" width="18" height="52" rx="5" fill="url(#hg)" opacity="0.6"/>
+    <rect x="102" y="80" width="18" height="52" rx="5" fill="url(#hg)" opacity="0.6" transform="rotate(8,111,106)"/>
+    <rect x="66" y="143" width="16" height="50" rx="5" fill="url(#hg)" opacity="0.7"/>
+    <rect x="84" y="143" width="16" height="50" rx="5" fill="url(#hg)" opacity="0.7"/>
+    <path d="M74 60 Q80 66 86 60" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+  </svg>`,
+
+  nora:`<svg viewBox="0 0 160 200" width="120" height="150" style="opacity:0.85;">
+    <defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27ae60" stop-opacity="0.8"/><stop offset="100%" stop-color="#0e5e30" stop-opacity="0.1"/></linearGradient></defs>
+    <ellipse cx="80" cy="42" rx="26" ry="30" fill="url(#ng)"/>
+    <ellipse cx="70" cy="38" rx="7" ry="8" fill="rgba(255,255,255,0.12)"/>
+    <ellipse cx="90" cy="38" rx="7" ry="8" fill="rgba(255,255,255,0.12)"/>
+    <path d="M60 20 Q80 8 100 20 Q94 2 80 0 Q66 2 60 20" fill="#0e5e30" opacity="0.6"/>
+    <path d="M58 70 Q80 64 102 70 L112 160 Q80 168 48 160Z" fill="url(#ng)" opacity="0.85"/>
+    <path d="M48 160 Q56 180 54 195" stroke="url(#ng)" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M112 160 Q104 180 106 195" stroke="url(#ng)" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M42 76 Q30 116 34 155" stroke="url(#ng)" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <path d="M118 76 Q130 116 126 155" stroke="url(#ng)" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.6"/>
+  </svg>`,
+
+  stanislavski:`<svg viewBox="0 0 160 180" width="120" height="135" style="opacity:0.85;">
+    <defs><linearGradient id="stg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8b882" stop-opacity="0.8"/><stop offset="100%" stop-color="#6a5a20" stop-opacity="0.1"/></linearGradient></defs>
+    <ellipse cx="80" cy="48" rx="30" ry="34" fill="url(#stg)"/>
+    <ellipse cx="68" cy="43" rx="8" ry="9" fill="rgba(255,255,255,0.1)"/>
+    <ellipse cx="92" cy="43" rx="8" ry="9" fill="rgba(255,255,255,0.1)"/>
+    <path d="M64 30 Q80 24 96 30 Q80 16 80 16 Q64 16 64 30" fill="#6a5a20" opacity="0.5"/>
+    <rect x="58" y="80" width="44" height="72" rx="6" fill="url(#stg)" opacity="0.8"/>
+    <rect x="36" y="86" width="24" height="52" rx="6" fill="url(#stg)" opacity="0.55"/>
+    <rect x="100" y="86" width="24" height="52" rx="6" fill="url(#stg)" opacity="0.55"/>
+    <rect x="64" y="150" width="18" height="25" rx="5" fill="url(#stg)" opacity="0.65"/>
+    <rect x="86" y="150" width="18" height="25" rx="5" fill="url(#stg)" opacity="0.65"/>
+    <path d="M70 65 Q80 72 90 65" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+  </svg>`,
+
+  // КИНО — персонажи/сцены
+  joker_card:`<svg viewBox="0 0 160 200" width="120" height="150" style="opacity:0.85;">
+    <defs><linearGradient id="jcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ab04c" stop-opacity="0.8"/><stop offset="100%" stop-color="#2a4a1a" stop-opacity="0.1"/></linearGradient></defs>
+    <ellipse cx="80" cy="50" rx="34" ry="38" fill="#3a3025" opacity="0.9"/>
+    <ellipse cx="65" cy="44" rx="11" ry="13" fill="#0a0a0a" opacity="0.7"/>
+    <ellipse cx="95" cy="44" rx="11" ry="13" fill="#0a0a0a" opacity="0.7"/>
+    <ellipse cx="65" cy="43" rx="5" ry="6" fill="rgba(255,255,255,0.15)"/>
+    <ellipse cx="95" cy="43" rx="5" ry="6" fill="rgba(255,255,255,0.15)"/>
+    <path d="M58 66 Q80 85 102 66" stroke="#c0392b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M54 66 Q46 76 58 66" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M106 66 Q114 76 102 66" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M58 86 Q80 78 102 86 L108 155 Q80 163 52 155Z" fill="#2a4a2a" opacity="0.85"/>
+    <rect x="36" y="92" width="22" height="56" rx="5" fill="#2a4a2a" opacity="0.6"/>
+    <rect x="102" y="92" width="22" height="56" rx="5" fill="#2a4a2a" opacity="0.6"/>
+    <rect x="58" y="153" width="18" height="44" rx="5" fill="#2a4a2a" opacity="0.7"/>
+    <rect x="80" y="153" width="18" height="44" rx="5" fill="#2a4a2a" opacity="0.7"/>
+  </svg>`,
+
+  walter_card:`<svg viewBox="0 0 160 200" width="120" height="150" style="opacity:0.85;">
+    <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ec882" stop-opacity="0.8"/><stop offset="100%" stop-color="#0a3a20" stop-opacity="0.1"/></linearGradient></defs>
+    <ellipse cx="80" cy="48" rx="32" ry="36" fill="#3a3530" opacity="0.9"/>
+    <ellipse cx="66" cy="43" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <ellipse cx="94" cy="43" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <path d="M52 35 Q66 28 66 43" stroke="#3a3530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M108 35 Q94 28 94 43" stroke="#3a3530" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M64 72 Q80 66 96 72" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+    <rect x="60" y="82" width="40" height="68" rx="5" fill="#2a2520" opacity="0.85"/>
+    <rect x="36" y="88" width="26" height="55" rx="5" fill="#2a2520" opacity="0.55"/>
+    <rect x="98" y="88" width="26" height="55" rx="5" fill="#2a2520" opacity="0.55"/>
+    <text x="52" y="120" font-size="8" fill="#4ec882" font-family="monospace" opacity="0.8">I AM THE</text>
+    <text x="56" y="132" font-size="8" fill="#4ec882" font-family="monospace" opacity="0.8">DANGER</text>
+    <rect x="66" y="148" width="16" height="44" rx="5" fill="#2a2520" opacity="0.7"/>
+    <rect x="86" y="148" width="16" height="44" rx="5" fill="#2a2520" opacity="0.7"/>
+  </svg>`,
+
+  // СЦЕНЫ — зарисовки
+  scene_nora:`<svg viewBox="0 0 200 160" width="180" height="144" style="opacity:0.8;">
+    <rect x="10" y="20" width="180" height="120" rx="4" fill="#0a1a10" stroke="#27ae60" stroke-width="0.5" opacity="0.5"/>
+    <rect x="160" y="30" width="22" height="100" rx="2" fill="#1a2a1a" opacity="0.8"/>
+    <circle cx="171" cy="28" r="5" fill="#c8b882" opacity="0.7"/>
+    <path d="M60 130 L60 60 Q60 50 70 48" stroke="#c8b882" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="80" cy="45" rx="18" ry="20" fill="#27ae60" opacity="0.6"/>
+    <path d="M70 60 Q80 56 90 60 L94 120 Q80 124 66 120Z" fill="#27ae60" opacity="0.5"/>
+    <path d="M90 60 L100 130" stroke="#1a2a1a" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+    <text x="30" y="148" font-size="7" fill="#27ae60" font-family="Georgia,serif" font-style="italic" opacity="0.6">Нора закрывает дверь...</text>
+  </svg>`,
+
+  scene_jesse:`<svg viewBox="0 0 200 160" width="180" height="144" style="opacity:0.8;">
+    <rect x="10" y="10" width="180" height="140" rx="4" fill="#0a1208" opacity="0.8"/>
+    <rect x="140" y="60" width="30" height="40" rx="4" fill="#1a2a18" stroke="#4ec882" stroke-width="1" opacity="0.7"/>
+    <path d="M142 62 L168 62 L168 76 Q155 85 142 76 Z" fill="#4ec882" opacity="0.3"/>
+    <path d="M135 100 Q142 98 148 100" stroke="#4ec882" stroke-width="2" fill="none" opacity="0.5" stroke-dasharray="2 2"/>
+    <ellipse cx="75" cy="75" rx="22" ry="25" fill="#2a2520" opacity="0.9"/>
+    <path d="M58 92 Q75 88 92 92 L96 140 Q75 144 54 140Z" fill="#1a1510" opacity="0.85"/>
+    <path d="M30 95 Q20 115 22 138" stroke="#1a1510" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.7"/>
+    <path d="M96 95 Q100 100 98 115" stroke="#1a1510" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M68 88 Q75 80 82 88" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" fill="none"/>
+    <path d="M62 72 Q75 65 88 72" stroke="rgba(255,100,100,0.3)" stroke-width="2" fill="none"/>
+    <text x="20" y="152" font-size="7" fill="#4ec882" font-family="monospace" opacity="0.6">Паника. Музыка орёт.</text>
+  </svg>`,
+
+  scene_mirror:`<svg viewBox="0 0 200 160" width="180" height="144" style="opacity:0.8;">
+    <rect x="10" y="10" width="180" height="140" rx="4" fill="#0a0808" opacity="0.8"/>
+    <rect x="70" y="15" width="70" height="100" rx="4" fill="#111" stroke="#5a4a3a" stroke-width="2" opacity="0.9"/>
+    <rect x="73" y="18" width="64" height="94" rx="2" fill="#1a1210" opacity="0.8"/>
+    <ellipse cx="88" cy="52" rx="12" ry="14" fill="#3a2a20" opacity="0.7"/>
+    <ellipse cx="122" cy="52" rx="12" ry="14" fill="#3a2a20" opacity="0.5"/>
+    <path d="M78 130 Q105 124 132 130 L136 148 Q105 152 74 148Z" fill="#2a1810" opacity="0.7"/>
+    <ellipse cx="50" cy="80" rx="20" ry="24" fill="#3a2a20" opacity="0.9"/>
+    <path d="M36 100 Q50 96 64 100 L68 148 Q50 152 32 148Z" fill="#2a1810" opacity="0.85"/>
+    <text x="18" y="154" font-size="7" fill="#e05a5a" font-family="monospace" opacity="0.7">Ты со мной разговариваешь?</text>
+  </svg>`,
+
+  // МЕМЫ — иллюстрированные
+  meme_casting:`<svg viewBox="0 0 200 160" width="180" height="144" style="opacity:0.85;">
+    <rect x="5" y="5" width="190" height="150" rx="6" fill="#0a0f1a" stroke="#f5c842" stroke-width="1" opacity="0.6"/>
+    <rect x="5" y="5" width="190" height="75" rx="6" fill="#0d1626" opacity="0.9"/>
+    <rect x="5" y="80" width="190" height="75" rx="0" fill="#070d1a" opacity="0.9"/>
+    <rect x="5" y="78" width="190" height="4" fill="#f5c842" opacity="0.4"/>
+    <ellipse cx="65" cy="42" rx="20" ry="22" fill="#2a2a38" opacity="0.9"/>
+    <path d="M50 62 Q65 58 80 62 L84 72 Q65 76 46 72Z" fill="#1a1a2a" opacity="0.85"/>
+    <rect x="140" y="20" width="40" height="55" rx="4" fill="#1a1a2a" stroke="#7b68ee" stroke-width="1" opacity="0.8"/>
+    <text x="152" y="38" font-size="5" fill="#7b68ee" font-family="monospace" opacity="0.8">КАСТИНГ</text>
+    <text x="148" y="50" font-size="5" fill="#7b68ee" font-family="monospace" opacity="0.7">ДИРЕКТОР</text>
+    <line x1="80" y1="42" x2="140" y2="42" stroke="#f5c842" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4"/>
+    <text x="10" y="100" font-size="8" fill="#f5c842" font-family="Georgia,serif" font-style="italic" opacity="0.9">Кастинг директор:</text>
+    <text x="10" y="113" font-size="7" fill="#e8f0ff" font-family="sans-serif" opacity="0.8">"Нужен типаж — усталый, но живой"</text>
+    <text x="10" y="132" font-size="8" fill="#4ec882" font-family="Georgia,serif" font-style="italic" opacity="0.9">Актёр после 3 ч в пробках:</text>
+    <text x="10" y="147" font-size="7" fill="#e8f0ff" font-family="sans-serif" opacity="0.8">"Я. Готов."</text>
+  </svg>`,
+
+  meme_method:`<svg viewBox="0 0 200 160" width="180" height="144" style="opacity:0.85;">
+    <rect x="5" y="5" width="190" height="150" rx="6" fill="#0a0818" stroke="#a78bfa" stroke-width="1" opacity="0.5"/>
+    <text x="100" y="25" font-size="9" fill="#a78bfa" font-family="Arial Black,sans-serif" text-anchor="middle" opacity="0.9">МЕТОД-АКТЁР</text>
+    <text x="100" y="38" font-size="7" fill="#a78bfa" font-family="sans-serif" text-anchor="middle" opacity="0.6">vs обычный актёр</text>
+    <rect x="15" y="45" width="78" height="85" rx="4" fill="#1a1025" stroke="#a78bfa" stroke-width="0.5"/>
+    <text x="54" y="62" font-size="6" fill="#a78bfa" font-family="sans-serif" text-anchor="middle" opacity="0.8">6 месяцев подготовки</text>
+    <text x="54" y="74" font-size="6" fill="#a78bfa" font-family="sans-serif" text-anchor="middle" opacity="0.6">Живёт в роли</text>
+    <text x="54" y="86" font-size="6" fill="#a78bfa" font-family="sans-serif" text-anchor="middle" opacity="0.6">Метод Станиславского</text>
+    <text x="54" y="98" font-size="6" fill="#a78bfa" font-family="sans-serif" text-anchor="middle" opacity="0.6">Психологическая травма</text>
+    <text x="54" y="118" font-size="18" text-anchor="middle" opacity="0.7">😤</text>
+    <rect x="107" y="45" width="78" height="85" rx="4" fill="#1a1025" stroke="#4ec882" stroke-width="0.5"/>
+    <text x="146" y="62" font-size="6" fill="#4ec882" font-family="sans-serif" text-anchor="middle" opacity="0.8">Читает сценарий</text>
+    <text x="146" y="74" font-size="6" fill="#4ec882" font-family="sans-serif" text-anchor="middle" opacity="0.6">В такси. Утром.</text>
+    <text x="146" y="86" font-size="6" fill="#4ec882" font-family="sans-serif" text-anchor="middle" opacity="0.6">Выходит. Играет.</text>
+    <text x="146" y="98" font-size="6" fill="#4ec882" font-family="sans-serif" text-anchor="middle" opacity="0.6">Одинаковый гонорар</text>
+    <text x="146" y="118" font-size="18" text-anchor="middle" opacity="0.7">😎</text>
+    <text x="100" y="148" font-size="6" fill="#f5c842" font-family="sans-serif" text-anchor="middle" opacity="0.6">Оба в итоге: один гонорар 🤷</text>
+  </svg>`,
+
+  meme_director:`<svg viewBox="0 0 200 160" width="180" height="144" style="opacity:0.85;">
+    <rect x="5" y="5" width="190" height="150" rx="6" fill="#0a0808" stroke="#e05a5a" stroke-width="1" opacity="0.5"/>
+    <rect x="5" y="5" width="190" height="80" fill="#0d0a0a" rx="6" opacity="0.9"/>
+    <ellipse cx="80" cy="38" rx="22" ry="24" fill="#2a1a1a" opacity="0.9"/>
+    <path d="M62 60 Q80 56 98 60 L102 78 Q80 82 58 78Z" fill="#1a0a0a" opacity="0.85"/>
+    <rect x="130" y="20" width="50" height="35" rx="4" fill="#1a1a2a" stroke="#e05a5a" stroke-width="0.5"/>
+    <text x="155" y="35" font-size="5.5" fill="#e05a5a" font-family="monospace" text-anchor="middle">РЕЖИССЁР</text>
+    <text x="155" y="47" font-size="5" fill="#e05a5a" font-family="monospace" text-anchor="middle" opacity="0.7">Финчер • Нолан</text>
+    <rect x="5" y="82" width="190" height="73" rx="0" fill="#0a0505" opacity="0.9"/>
+    <text x="100" y="102" font-size="8" fill="#e05a5a" font-family="Georgia,serif" font-style="italic" text-anchor="middle">"Сыграй что-то настоящее"</text>
+    <text x="100" y="118" font-size="7" fill="#e8f0ff" font-family="sans-serif" text-anchor="middle" opacity="0.7">Актёр: *вспоминает каждый</text>
+    <text x="100" y="130" font-size="7" fill="#e8f0ff" font-family="sans-serif" text-anchor="middle" opacity="0.7">неловкий момент жизни*</text>
+    <text x="100" y="148" font-size="7" fill="#e05a5a" font-family="sans-serif" text-anchor="middle" opacity="0.8">Режиссёр: "Стоп. Слишком настоящее"</text>
+  </svg>`,
+
+  // Факты
+  fact_brando:`<svg viewBox="0 0 200 160" width="180" height="144" style="opacity:0.8;">
+    <rect x="5" y="5" width="190" height="150" rx="6" fill="#0a0f05" stroke="#f39c12" stroke-width="0.5" opacity="0.5"/>
+    <text x="100" y="25" font-size="8" fill="#f39c12" font-family="Arial Black,sans-serif" text-anchor="middle" opacity="0.9">ФАКТ</text>
+    <ellipse cx="70" cy="75" rx="40" ry="45" fill="#2a1a10" opacity="0.8"/>
+    <ellipse cx="56" cy="68" rx="11" ry="12" fill="#0a0808" opacity="0.6"/>
+    <ellipse cx="84" cy="68" rx="11" ry="12" fill="#0a0808" opacity="0.6"/>
+    <ellipse cx="45" cy="72" rx="8" ry="6" fill="#c8a882" opacity="0.3"/>
+    <ellipse cx="95" cy="72" rx="8" ry="6" fill="#c8a882" opacity="0.3"/>
+    <path d="M58 88 Q70 82 82 88" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+    <text x="125" y="55" font-size="7" fill="#f39c12" font-family="sans-serif" opacity="0.8">Брандо</text>
+    <text x="120" y="67" font-size="6" fill="#e8f0ff" font-family="sans-serif" opacity="0.7">набил щёки</text>
+    <text x="120" y="79" font-size="6" fill="#e8f0ff" font-family="sans-serif" opacity="0.7">ватой для роли</text>
+    <text x="120" y="91" font-size="6" fill="#e8f0ff" font-family="sans-serif" opacity="0.7">Корлеоне.</text>
+    <text x="120" y="107" font-size="6" fill="#f39c12" font-family="sans-serif" opacity="0.6">Сам придумал.</text>
+    <text x="120" y="119" font-size="6" fill="#f39c12" font-family="sans-serif" opacity="0.6">Не по сценарию.</text>
+    <text x="15" y="150" font-size="6" fill="#f39c12" font-family="Georgia,serif" font-style="italic" opacity="0.5">Крёстный отец, 1972</text>
+  </svg>`,
+};
+
+// ОБНОВЛЁННЫЕ ПОТОКИ — с ключами для иллюстраций
+const THEATRE_STREAM=[
+  {type:'quote',label:'ТЕАТР',who:'Станиславский',src:'Система, 1906',text:'Ты никогда не сыграешь плохо, если ты честен.',color:'#7b68ee',art:'stanislavski'},
+  {type:'scene',label:'СЦЕНА',who:'Чехов · Три сестры',src:'МХАТ, 1901',text:'Ольга плачет. Маша молчит. Ирина: "В Москву, в Москву!" — и это звучит как приговор.',color:'#c8b882',art:'scene_nora'},
+  {type:'fact',label:'А ТЫ ЗНАЛ?',who:'Брандо · Крёстный отец',src:'1972',text:'Марлон Брандо набил щёки ватой чтобы изменить голос. Сам придумал — не по сценарию.',color:'#f39c12',art:'fact_brando'},
+  {type:'quote',label:'ТЕАТР',who:'Гамлет · Шекспир',src:'Акт III, сц. 1',text:'Быть или не быть — вот в чём вопрос.',color:'#7b68ee',art:'hamlet'},
+  {type:'scene',label:'СЦЕНА',who:'Ибсен · Кукольный дом',src:'Финал, 1879',text:'Нора закрывает дверь. Просто. Спокойно. Этот звук потряс весь XIX век.',color:'#27ae60',art:'scene_nora'},
+  {type:'quote',label:'ТЕАТР',who:'Антонен Арто',src:'Театр жестокости',text:'Театр — это пространство, в котором можно умереть по-настоящему.',color:'#e74c3c',art:'nora'},
+  {type:'scene',label:'СЦЕНА',who:'Беккет · Годо',src:'Постановка 1953',text:'Владимир и Эстрагон ждут год за годом. Годо не приходит. Публика понимает — это про неё.',color:'#95a5a6',art:'stanislavski'},
+  {type:'quote',label:'ТЕАТР',who:'Питер Брук',src:'Режиссёр',text:'Театр — место, где мы договариваемся быть честными вместе.',color:'#4ec882',art:'hamlet'},
+];
+
+const CINEMA_STREAM=[
+  {type:'quote',label:'КИНО',who:'Джокер',src:'Тёмный рыцарь, 2008',text:'Если ты в чём-то хорош — никогда не делай это за бесплатно.',color:'#6ab04c',art:'joker_card'},
+  {type:'scene',label:'ЛЕГЕНДАРНАЯ СЦЕНА',who:'Во все тяжкие · Сезон 3',src:'Эпизод Fly',text:'Джесси у колонки. Музыка орёт. 4 минуты молчания. Паническая атака без слов.',color:'#4ec882',art:'scene_jesse'},
+  {type:'meme',label:'МЕМ',who:'',src:'',text:'Режиссёр: "Сыграй что-то настоящее"\nАктёр: *вспоминает каждый неловкий момент*\nРежиссёр: "Стоп, слишком настоящее"',color:'#e05a5a',art:'meme_director'},
+  {type:'quote',label:'КИНО',who:'Вито Корлеоне',src:'Крёстный отец, 1972',text:'Я сделаю ему предложение, от которого невозможно отказаться.',color:'#c8a882',art:'walter_card'},
+  {type:'scene',label:'ЛЕГЕНДАРНАЯ СЦЕНА',who:'Таксист · Скорсезе',src:'1976',text:'"Ты со мной разговариваешь?" — Де Ниро импровизировал. В сценарии было: "Travis talks to himself in mirror."',color:'#e05a5a',art:'scene_mirror'},
+  {type:'meme',label:'МЕМ',who:'',src:'',text:'"Метод"-актёр: 6 месяцев подготовки, метод Станиславского, психологическая травма\n\nОбычный актёр: читает сценарий в такси утром\n\nОба: одинаковый гонорар 🤷',color:'#a78bfa',art:'meme_method'},
+  {type:'quote',label:'КИНО',who:'Морфеус',src:'Матрица, 1999',text:'Я могу показать тебе дверь. Войти должен ты сам.',color:'#4ec882',art:'joker_card'},
+  {type:'meme',label:'МЕМ',who:'',src:'',text:'Кастинг-директор: "Нужен типаж — усталый, но живой"\n\nАктёр после 3 часов в пробках:\n\n"Я. Готов."',color:'#f5c842',art:'meme_casting'},
+  {type:'scene',label:'ЛЕГЕНДАРНАЯ СЦЕНА',who:'Амадей · Формэн',src:'1984',text:'Сальери слышит Моцарта. Понимает — это гений. И что сам он посредственность. Один взгляд. Без слов.',color:'#8e44ad',art:'walter_card'},
+];
+
+function buildStream(panelId, stream, isTheatre){
+  const el=document.getElementById(panelId);
+  if(!el)return;
+  el.style.cssText='position:relative;overflow:hidden;background:var(--bg2);cursor:pointer;';
+
+  // Постоянный маркер СНИЗУ
+  const markerColor = isTheatre ? '#7b68ee' : '#f5c842';
+  const markerLabel = isTheatre ? 'ТЕАТР' : 'КИНО';
+  const markerIcon  = isTheatre ? '🎭' : '🎬';
+  const marker = document.createElement('div');
+  marker.className = 'panel-marker';
+  marker.innerHTML = '<span class="panel-marker-dot" style="background:'+markerColor+';"></span>'
+    + '<span class="panel-marker-label" style="color:'+markerColor+';">'+markerLabel+'</span>'
+    + '<span style="margin-left:auto;font-size:0.9rem;">'+markerIcon+'</span>';
+  el.appendChild(marker);
+
+  let idx=0;
+
+  function render(i){
+    const s=stream[i];
+    const tagColors={quote:s.color,scene:'#f5c842',meme:'#e05a5a',fact:'#f39c12'};
+    const tagColor=tagColors[s.type]||s.color;
+    const art=CARD_ART[s.art]||'';
+    const isMeme=s.type==='meme';
+
+    const oldCard=el.querySelector('.stream-card');
+    if(oldCard){oldCard.style.opacity='0';}
+
+    setTimeout(()=>{
+      // Remove old card
+      const old=el.querySelector('.stream-card');
+      if(old)old.remove();
+
+      const card=document.createElement('div');
+      card.className='stream-card';
+      card.style.opacity='0';
+      card.style.transition='opacity 0.5s';
+
+      // Dots
+      const dotsHtml='<div style="display:flex;gap:4px;justify-content:center;margin-bottom:0.6rem;">'
+        +stream.map((_,j)=>'<div class="sdot" style="width:'+(j===i?'14':'4')+'px;height:3px;border-radius:2px;background:'+(j===i?tagColor:'rgba(255,255,255,0.15)')+';transition:all 0.3s;" data-j="'+j+'"></div>').join('')
+        +'</div>';
+
+      // Art
+      const artHtml=art ? '<div style="display:flex;justify-content:center;margin-bottom:0.6rem;">'+art+'</div>' : '';
+
+      // Type badge
+      const badge='<div style="font-size:0.55rem;letter-spacing:0.16em;color:'+tagColor+';text-transform:uppercase;margin-bottom:0.5rem;display:flex;align-items:center;gap:5px;">'
+        +'<span style="width:10px;height:1px;background:'+tagColor+';display:inline-block;"></span>'+s.label+'</div>';
+
+      // Text
+      const textHtml = isMeme
+        ? '<div style="font-size:0.78rem;color:var(--text);line-height:1.7;white-space:pre-line;padding:0.6rem 0.7rem;background:rgba(255,255,255,0.05);border-radius:5px;border-left:2px solid '+tagColor+';margin-bottom:0.5rem;">'+s.text+'</div>'
+        : '<p style="font-family:var(--font);font-style:italic;font-size:0.85rem;color:var(--text);line-height:1.65;margin-bottom:0.5rem;">&ldquo;'+s.text+'&rdquo;</p>';
+
+      // Author
+      const authorHtml = s.who
+        ? '<div style="font-size:0.62rem;color:'+tagColor+';letter-spacing:0.04em;">— '+s.who+'</div>'
+          +(s.src ? '<div style="font-size:0.56rem;color:var(--text3);margin-top:1px;">'+s.src+'</div>' : '')
+        : '';
+
+      card.innerHTML = dotsHtml + artHtml + badge + textHtml + authorHtml;
+
+      el.appendChild(card);
+      setTimeout(()=>card.style.opacity='1', 20);
+
+      card.querySelectorAll('.sdot').forEach(d=>d.addEventListener('click',e=>{
+        e.stopPropagation();
+        idx=parseInt(d.dataset.j);
+        render(idx);
+      }));
+    }, oldCard ? 300 : 0);
+  }
+
+  render(0);
+  el.addEventListener('click',()=>{idx=(idx+1)%stream.length;render(idx);});
+  setInterval(()=>{idx=(idx+1)%stream.length;render(idx);},9000);
+}
+
+function buildPanel(panelId, chars){
+  if(panelId==='panel-left') buildStream(panelId, THEATRE_STREAM, true);
+  else buildStream(panelId, CINEMA_STREAM, false);
+}
+
+function openSoul(){document.getElementById('soul-overlay').classList.add('open');}
+function closeSoul(){document.getElementById('soul-overlay').classList.remove('open');}
+function closeSoulClick(e){if(e.target===document.getElementById('soul-overlay'))closeSoul();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSoul();});
+const CHARS=[
+  ["Гамлет","Шекспир"],["Антигона","Софокл"],["Медея","Еврипид"],["Фауст","Гёте"],
+  ["Отелло","Шекспир"],["Яго","Шекспир"],["Ромео","Шекспир"],["Шейлок","Шекспир"],
+  ["Бланш","Т. Уильямс"],["Нора","Ибсен"],["Хедда Габлер","Ибсен"],["Воццек","Бюхнер"],
+  ["Сирано","Ростан"],["Уилли Ломан","Миллер"],["Тартюф","Мольер"],["Дон Жуан","Мольер"],
+  ["Мастер","Булгаков"],["Раскольников","Достоевский"],["Сальери","Пушкин"],["Чайка","Чехов"],
+  ["Раневская","Чехов"],["Дон Кихот","Сервантес"],["Остап Бендер","Ильф и Петров"],["Грушницкий","Лермонтов"],
+  ["Вито Корлеоне","Коппола"],["Джокер","Феникс"],["Уолтер Уайт","Гиллиган"],["Тайлер Дёрден","Финчер"],
+  ["Ганнибал","Демм"],["Форрест Гамп","Земекис"],["Чаплин","Огни города"],["Сталкер","Тарковский"],
+  ["Норма Дезмонд","Уайлдер"],["Скарлетт","Флеминг"],["Эми Данн","Финчер"],["Тони Сопрано","Чейз"],
+  ["Дон Дрейпер","Уайнер"],["Дейенерис","Дэвид и Бениофф"],["Эмма Бовари","Флобер"],["Анна Каренина","Толстой"],
+  ["Гэтсби","Фицджеральд"],["Оливер Твист","Диккенс"],["Замза","Кафка"],["Холден","Сэлинджер"],
+];
+const TICKER=[
+  ["ОТКРЫТЫЙ КАСТИНГ","короткометражка"],["МОСКВА","2025"],["РОЛЬ ЖДЁТ","тебя"],
+  ["БЕЗ АГЕНТОВ","напрямую"],["ГЛАВНАЯ РОЛЬ","заявки открыты"],["СЕРИАЛ","НТВ"],
+  ["РЕКЛАМА","съёмка 1 день"],["ТЕАТР","репетиции с мая"],["КИНО","студенческий проект"],
+  ["КАСТИНГ","ищет актёров"],["ОПЛАТА","от 3 000 ₽ / смена"],["ЭПИЗОД","второй план"],
+  ["БЫТЬ ИЛИ НЕ БЫТЬ","Шекспир"],["ПРОБЛЕМА","это выбор"],["ТВАРЬ ЛИ Я","Достоевский"],
+];
+const ROLES=[
+  {n:"Гамлет",f:"Шекспир · 1603",d:"«Быть или не быть» — не риторика. Это настоящий вопрос человека на краю."},
+  {n:"Антигона",f:"Софокл · 441 до н.э.",d:"Молодая женщина против системы. Знает, что умрёт. Идёт вперёд. Это честность, не героизм."},
+  {n:"Медея",f:"Еврипид · 431 до н.э.",d:"Мать, убившая детей. Чудовище или жертва? Роль без простых ответов."},
+  {n:"Раскольников",f:"Достоевский · Роман, 1866",d:"Не злодей. Человек, который думал слишком много. Роль, где важна каждая пауза."},
+  {n:"Нора Хельмер",f:"Ибсен · Кукольный дом",d:"В последнем акте закрывает дверь. Этот звук слышен до сих пор."},
+  {n:"Бланш Дюбуа",f:"Теннесси Уильямс, 1947",d:"Она живёт иллюзией. Именно поэтому она настоящая."},
+  {n:"Сирано",f:"Ростан · 1897",d:"Любит. Молчит. Говорит — за другого. Самая болезненная роль в истории театра."},
+  {n:"Вито Корлеоне",f:"Крёстный отец, 1972",d:"Власть без слов. Всё — в паузах. Великий актёрский урок тишины."},
+  {n:"Джокер",f:"Феникс · 2019",d:"Смеётся — значит, больно. Роль, которая требует потерять себя полностью."},
+  {n:"Уолтер Уайт",f:"Во все тяжкие, 2008–2013",d:"Начинал как жертва. Стал монстром. И зритель болел за него до конца."},
+  {n:"Сталкер",f:"Тарковский · 1979",d:"Ведёт других — но сам не знает, куда. Метафора любого художника."},
+  {n:"Ганнибал Лектор",f:"Молчание ягнят, 1991",d:"16 минут экранного времени — и «Оскар». Урок: размер роли не размер таланта."},
+  {n:"Эдип",f:"Софокл · 429 до н.э.",d:"Убил отца. Женился на матери. Не знал. Трагедия не поступка — трагедия незнания."},
+  {n:"Фауст",f:"Гёте · 1808",d:"Продал душу. Ради чего? Ради одного мгновения настоящей жизни."},
+  {n:"Норма Дезмонд",f:"Сансет Бульвар, 1950",d:"«Я всё ещё велика. Это кино стало маленьким.» Самая честная фраза об актёрской профессии."},
+];
+const CASTINGS=[
+  {id:1,title:"Главная роль — короткометражка «После»",type:"кино",role:"Главная",desc:"Психологическая драма о встрече двух незнакомцев на ночном вокзале. Минимум текста, максимум существования.",req:"Опыт в кино или театре. Готовность к импровизации.",gender:"м",amin:25,amax:40,pay:"3 000 ₽ / смена",dl:"2026-04-30",loc:"Москва",contact:"@director_after",paid:false,d:"2026-04-14"},
+  {id:2,title:"Рекламная кампания — банк «Открытие»",type:"реклама",role:"Второй план",desc:"Серия роликов 30 сек. Образ молодого специалиста. Съёмка 1 день, студия Москва-Сити.",req:"Представительная внешность, деловой стиль.",gender:"любой",amin:22,amax:35,pay:"15 000 ₽ / день",dl:"2026-04-25",loc:"Москва",contact:"casting@openbank.ru",paid:true,d:"2026-04-15"},
+  {id:3,title:"Эпизод — сериал «Первый отдел» (НТВ)",type:"сериал",role:"Эпизод",desc:"Детективный сериал. Роль свидетеля в допросе, 2-3 сцены.",req:"Важна фактура — усталый, затравленный взгляд. Без опыта можно.",gender:"м",amin:35,amax:55,pay:"5 000 ₽",dl:"2026-04-22",loc:"Москва",contact:"@ntv_casting",paid:true,d:"2026-04-13"},
+  {id:4,title:"Студенческий спектакль ГИТИС — «Три сестры»",type:"театр",role:"Главная",desc:"Чехов в современном прочтении. Ищем живую Машу — не хрестоматийную, а настоящую.",req:"Театральное образование. Свободный график днём.",gender:"ж",amin:20,amax:30,pay:"Без оплаты / опыт + портфолио",dl:"2026-05-01",loc:"Москва",contact:"@gitis_casting",paid:false,d:"2026-04-12"},
+  {id:5,title:"Фэшн-видео — бренд одежды (Wildberries)",type:"реклама",role:"Модель-актриса",desc:"Нарратив + статика. Образ современной городской девушки. Выйдет в Reels/Shorts.",req:"Фотогеничность, умение держаться перед камерой. Рост от 165.",gender:"ж",amin:18,amax:28,pay:"8 000 ₽",dl:"2026-04-28",loc:"Москва",contact:"@wb_content",paid:true,d:"2026-04-16"},
+];
+
+let S={
+  castings:[...CASTINGS],
+  users:JSON.parse(localStorage.getItem('r_users')||'[]'),
+  user:JSON.parse(localStorage.getItem('r_user')||'null'),
+  apps:JSON.parse(localStorage.getItem('r_apps')||'[]'),
+  pendingApply:null,filter:'all',qi:0
+};
+const sv=()=>{localStorage.setItem('r_users',JSON.stringify(S.users));localStorage.setItem('r_user',JSON.stringify(S.user));localStorage.setItem('r_apps',JSON.stringify(S.apps));};
+
+// ─── INIT UI ───
+function initTicker(){
+  const items=[...TICKER,...TICKER];
+  document.getElementById('tticker').innerHTML=items.map(([a,b])=>`<div class="ticker-item">${a} <em>· ${b}</em></div>`).join('');
+}
+function initChars(){
+  const items=[...CHARS,...CHARS];
+  document.getElementById('tchars').innerHTML=items.map(([c,f])=>`<div class="char-tag"><b>${c}</b> — ${f}</div>`).join('');
+}
+function initQ(){
+  renderQ(0);
+  const d=document.getElementById('qdots');
+  QUOTES.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.className='qdot'+(i===0?' active':'');
+    b.onclick=e=>{e.stopPropagation();setQ(i);};
+    d.appendChild(b);
+  });
+}
+function renderQ(i){
+  const q=QUOTES[i];
+  const pad=n=>n<10?'0'+n:n;
+  document.getElementById('qnum').textContent=`${pad(i+1)} / ${pad(QUOTES.length)}`;
+  const el=document.getElementById('qtext');
+  el.style.opacity='0';
+  setTimeout(()=>{el.innerHTML=`<span class="qm">"</span>${q.t}"`;el.style.opacity='1';},200);
+  document.getElementById('qwho').textContent='— '+q.w;
+  document.getElementById('qfilm').textContent=q.f;
+}
+function setQ(i){S.qi=i;renderQ(i);document.querySelectorAll('.qdot').forEach((d,j)=>d.classList.toggle('active',j===i));}
+function nextQ(){setQ((S.qi+1)%QUOTES.length);}
+setInterval(()=>{if(document.getElementById('page-home').classList.contains('active'))nextQ();},7000);
+
+function initRod(){
+  const r=ROLES[new Date().getDate()%ROLES.length];
+  document.getElementById('sw-rod').innerHTML=`<div class="sw-label">Роль дня</div><div class="rod-name">${r.n}</div><div class="rod-film">${r.f}</div><div class="rod-desc">${r.d}</div>`;
+}
+
+// ─── NAVIGATION ───
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='castings'){renderCastings();initRod();}
+  if(id==='profile')renderProfile();
+}
+function handleProfile(){S.user?showPage('profile'):openAuth();}
+function updateNav(){document.getElementById('nav-prof').textContent=S.user?S.user.name.split(' ')[0]:'Войти';}
+
+// ─── CASTINGS ───
+function renderCastings(){
+  const f=S.filter,list=document.getElementById('clist'),empty=document.getElementById('cempty');
+  list.innerHTML='';
+  let data=f==='paid'?S.castings.filter(c=>c.paid):f==='all'?S.castings:S.castings.filter(c=>c.type===f);
+  if(!data.length){list.style.display='none';empty.style.display='block';return;}
+  list.style.display='flex';empty.style.display='none';
+  data.forEach(c=>{
+    const applied=S.user&&S.apps.find(a=>a.user===S.user.email&&a.cid===c.id);
+    const dl=Math.ceil((new Date(c.dl)-new Date())/86400000);
+    const el=document.createElement('div');
+    el.className='c-card';
+    const desc=c.desc.length>150?c.desc.slice(0,150)+'…':c.desc;
+    el.innerHTML=`
+      <div>
+        <div class="c-title">${c.title}</div>
+        <div class="c-meta">
+          <span class="badge b-type">${c.type.toUpperCase()}</span>
+          <span class="badge b-sub">${c.role}</span>
+          ${c.paid?'<span class="badge b-paid">ОПЛАТА</span>':'<span class="badge b-free">СТУД.</span>'}
+          ${c.gender!=='любой' ? '<span class="badge b-sub">'+(c.gender==='м'?'МУЖ.':'ЖЕН.')+'</span>' : ''}
+          ${dl<=3&&dl>0?'<span class="badge b-urg">СРОЧНО</span>':''}
+        </div>
+        <div class="c-desc">${desc}</div>
+        <button class="c-apply${applied?' applied':''}" onclick="handleApply(${c.id},event)" ${applied?'disabled':''}>
+          ${applied?'✓ Заявка подана':'Подать заявку'}
+        </button>
+      </div>
+      <div class="c-right">
+        <div class="c-dl">${dl>0?'до '+c.dl:'истёк'}</div>
+        <div class="c-age">${c.amin}–${c.amax} лет</div>
+        <div class="c-pay">${c.pay}</div>
+      </div>`;
+    list.appendChild(el);
+  });
+}
+function applyF(f,btn){
+  S.filter=f;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCastings();
+}
+
+// ─── APPLY ───
+function handleApply(cid,e){
+  e.stopPropagation();
+  if(!S.user){openAuth();S.pendingApply=cid;return;}
+  openApplyModal(cid);
+}
+function openApplyModal(cid){
+  const c=S.castings.find(x=>x.id===cid);if(!c)return;
+  S.pendingApply=cid;
+  const u=S.user;
+  document.getElementById('am-title').textContent=c.title;
+  document.getElementById('am-body').innerHTML=`
+    <p style="font-size:0.86rem;color:var(--text2);margin-bottom:1rem;line-height:1.6;">Ты откликаешься от имени профиля:</p>
+    <div style="background:var(--bg3);border-radius:6px;padding:0.85rem 1rem;font-size:0.84rem;line-height:1.8;margin-bottom:0.7rem;">
+      <b>${u.name}</b><br>${u.gender==='м'?'Мужской':'Женский'}, ${u.age} лет, ${u.typage}<br>
+      ${u.edu?u.edu+'<br>':''}${u.height?'Рост: '+u.height+' см<br>':''}${u.email}
+    </div>
+    <p style="font-size:0.73rem;color:var(--text3);">Режиссёр свяжется напрямую: <b>${c.contact}</b></p>`;
+  document.getElementById('am-msg').textContent='';
+  document.getElementById('am-btn').style.display='';
+  document.getElementById('apply-modal').classList.add('open');
+}
+function doApply(){
+  const cid=S.pendingApply;if(!cid||!S.user)return;
+  if(S.apps.find(a=>a.user===S.user.email&&a.cid===cid)){document.getElementById('am-msg').textContent='Уже подавал.';return;}
+  S.apps.push({user:S.user.email,cid,date:new Date().toISOString()});sv();
+  const m=document.getElementById('am-msg');m.className='fm ok';m.textContent='Заявка подана! Режиссёр получит твои данные.';
+  document.getElementById('am-btn').style.display='none';S.pendingApply=null;
+  setTimeout(()=>{mById('apply-modal');renderCastings();},1800);
+}
+
+// ─── ADD CASTING ───
+function addCasting(){
+  const title=v('f-title'),desc=v('f-desc'),contact=v('f-contact'),dl=v('f-dl');
+  const msg=document.getElementById('add-msg');
+  if(!title||!desc||!contact||!dl){msg.className='fm err';msg.textContent='Заполни: название, описание, контакт, дедлайн.';return;}
+  const pay=v('f-pay');
+  S.castings.unshift({id:Date.now(),title,type:v('f-type'),role:v('f-role')||'Роль',desc,req:v('f-req'),
+    gender:v('f-gender'),amin:parseInt(v('f-amin'))||18,amax:parseInt(v('f-amax'))||50,
+    pay:pay||'Обсуждается',dl,loc:v('f-loc')||'Москва',contact,paid:!!pay&&!pay.includes('без'),d:new Date().toISOString().slice(0,10)});
+  msg.className='fm ok';msg.textContent='✓ Кастинг добавлен!';
+  setTimeout(()=>{msg.textContent='';showPage('castings');},1800);
+}
+const v=id=>document.getElementById(id).value.trim();
+
+// ─── AUTH ───
+function openAuth(){document.getElementById('auth-modal').classList.add('open');}
+function authTab(t){
+  document.getElementById('at-in').classList.toggle('active',t==='in');
+  document.getElementById('at-up').classList.toggle('active',t==='up');
+  document.getElementById('auth-in').style.display=t==='in'?'':'none';
+  document.getElementById('auth-up').style.display=t==='up'?'':'none';
+}
+function doLogin(){
+  const email=v('l-email'),pass=document.getElementById('l-pass').value;
+  const msg=document.getElementById('l-msg');
+  const user=S.users.find(u=>u.email===email&&u.password===pass);
+  if(!user){msg.className='fm err';msg.textContent='Неверный email или пароль.';return;}
+  S.user=user;sv();updateNav();mById('auth-modal');
+  S.pendingApply?openApplyModal(S.pendingApply):showPage('profile');
+}
+function doReg(){
+  const name=v('r-name'),email=v('r-email'),pass=document.getElementById('r-pass').value,age=parseInt(document.getElementById('r-age').value);
+  const msg=document.getElementById('r-msg');
+  if(!name||!email||!pass||!age){msg.className='fm err';msg.textContent='Заполни все поля.';return;}
+  if(pass.length<6){msg.className='fm err';msg.textContent='Пароль минимум 6 символов.';return;}
+  if(S.users.find(u=>u.email===email)){msg.className='fm err';msg.textContent='Email уже занят.';return;}
+  const user={email,password:pass,name,gender:v('r-gender'),age,typage:v('r-typage'),
+    edu:v('r-edu'),height:v('r-h'),phone:v('r-phone'),created:new Date().toISOString().slice(0,10)};
+  S.users.push(user);S.user=user;sv();updateNav();mById('auth-modal');
+  S.pendingApply?openApplyModal(S.pendingApply):showPage('profile');
+}
+
+// ─── PROFILE ───
+function renderProfile(){
+  const el=document.getElementById('prof-body'),u=S.user;
+  if(!u){el.innerHTML=`<p style="color:var(--text2);margin-bottom:1rem;">Войди или создай аккаунт.</p><button class="btn btn-primary" onclick="openAuth()">Войти</button>`;return;}
+  const apps=S.apps.filter(a=>a.user===u.email).map(a=>S.castings.find(c=>c.id===a.cid)).filter(Boolean);
+  const ini=u.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  el.innerHTML=`
+    <div class="prof-av">${ini}</div>
+    <div class="prof-name">${u.name}</div>
+    <div class="prof-sub">Актёр · зарегистрирован ${u.created}</div>
+    <div class="prof-card"><h4>Профиль</h4>
+      <div class="pr"><span>Пол</span><span>${u.gender==='м'?'Мужской':'Женский'}</span></div>
+      <div class="pr"><span>Возраст</span><span>${u.age} лет</span></div>
+      <div class="pr"><span>Типаж</span><span>${u.typage}</span></div>
+      ${u.edu ? '<div class="pr"><span>Образование</span><span>'+u.edu+'</span></div>' : ''}
+      ${u.height ? '<div class="pr"><span>Рост</span><span>'+u.height+' см</span></div>' : ''}
+      <div class="pr"><span>Email</span><span>${u.email}</span></div>
+      ${u.phone ? '<div class="pr"><span>Телефон</span><span>'+u.phone+'</span></div>' : ''}
+    </div>
+    <div class="prof-card"><h4>Мои заявки (${apps.length})</h4>
+      ${apps.length ? apps.map(c=>'<div class="ai"><div><div style="font-size:0.87rem;">'+c.title+'</div><span style="font-size:0.73rem;color:var(--text2);">'+c.type+' · '+c.pay+'</span></div><span style="color:var(--green);font-size:0.77rem;">подана</span></div>').join('') : '<p style="font-size:0.82rem;color:var(--text3);font-style:italic;font-family:var(--font);">Нет заявок — <a href=\"#\" onclick=\"showPage(\'castings\');return false;\" style=\"color:var(--accent);">смотреть кастинги</a></p>'}
+    </div>
+    <p style="font-family:var(--font);font-style:italic;font-size:0.78rem;color:var(--text3);margin-bottom:1.5rem;">"В каждом из нас живёт тот, кем мы хотели стать." — Феллини</p>
+    <button class="logout" onclick="logout()">Выйти из аккаунта</button>`;
+}
+function logout(){S.user=null;sv();updateNav();showPage('home');}
+
+// ─── MODALS ───
+function mClose(e,id){if(e.target===document.getElementById(id))mById(id);}
+function mById(id){document.getElementById(id).classList.remove('open');}
+
+// ─── KIOSK ───
+const FILMS=[
+  {title:"Крёстный отец",      year:"1972", dir:"Коппола",      color1:"#1a0f00",color2:"#8b4513",icon:"skull"},
+  {title:"Тёмный рыцарь",      year:"2008", dir:"Нолан",        color1:"#0a0a14",color2:"#4a4a8a",icon:"bat"},
+  {title:"Бойцовский клуб",    year:"1999", dir:"Финчер",       color1:"#1a0505",color2:"#8b2020",icon:"fist"},
+  {title:"Во все тяжкие",      year:"2008", dir:"Гиллиган",     color1:"#0f1a00",color2:"#4a7a00",icon:"chem"},
+  {title:"Побег из Шоушенка",  year:"1994", dir:"Дарабонт",     color1:"#00101a",color2:"#005080",icon:"bars"},
+  {title:"Сталкер",            year:"1979", dir:"Тарковский",   color1:"#0a1000",color2:"#2a4020",icon:"zone"},
+  {title:"Огни большого города",year:"1931",dir:"Чаплин",       color1:"#1a1500",color2:"#7a6500",icon:"hat"},
+  {title:"Амадей",             year:"1984", dir:"Формэн",       color1:"#0f0015",color2:"#5a0080",icon:"note"},
+  {title:"Джокер",             year:"2019", dir:"Феникс",       color1:"#1a0800",color2:"#8b3a00",icon:"mask"},
+  {title:"Матрица",            year:"1999", dir:"Вачовски",     color1:"#001200",color2:"#005500",icon:"code"},
+  {title:"Форрест Гамп",       year:"1994", dir:"Земекис",      color1:"#001818",color2:"#006060",icon:"run"},
+  {title:"Молчание ягнят",     year:"1991", dir:"Демм",         color1:"#100010",color2:"#600060",icon:"moth"},
+  {title:"Список Шиндлера",    year:"1993", dir:"Спилберг",     color1:"#0f0f0f",color2:"#5a5a5a",icon:"list"},
+  {title:"Гражданин Кейн",     year:"1941", dir:"Уэллс",        color1:"#0f0800",color2:"#5a3000",icon:"rose"},
+  {title:"2001: Одиссея",      year:"1968", dir:"Кубрик",       color1:"#000014",color2:"#00007a",icon:"eye"},
+  {title:"Апокалипсис сегодня",year:"1979", dir:"Коппола",      color1:"#1a0a00",color2:"#8b3000",icon:"heli"},
+  {title:"Семь",               year:"1995", dir:"Финчер",       color1:"#0a0500",color2:"#4a1a00",icon:"7"},
+  {title:"Таксист",            year:"1976", dir:"Скорсезе",     color1:"#100500",color2:"#602000",icon:"cab"},
+  {title:"Клан Сопрано",       year:"1999", dir:"Чейз",         color1:"#080810",color2:"#303060",icon:"gun"},
+  {title:"Безумцы",            year:"2007", dir:"Уайнер",       color1:"#0a0800",color2:"#504020",icon:"suit"},
+  {title:"Игра престолов",     year:"2011", dir:"HBO",          color1:"#080010",color2:"#300050",icon:"crown"},
+  {title:"Во все тяжкие",      year:"2013", dir:"Гиллиган",     color1:"#0f1a00",color2:"#507000",icon:"chem"},
+  {title:"Носферату",          year:"1922", dir:"Мурнау",       color1:"#050005",color2:"#250025",icon:"fang"},
+];
+
+const ICONS={
+  skull:`<path d="M40 80 Q40 30 80 20 Q120 30 120 80 L115 100 L105 100 L105 90 L95 90 L95 100 L85 100 L85 90 L75 90 L75 100 L65 100 L65 90 L55 90 L55 100 L45 100 Z" fill="currentColor" opacity="0.6"/><circle cx="65" cy="65" r="12" fill="rgba(0,0,0,0.5)"/><circle cx="95" cy="65" r="12" fill="rgba(0,0,0,0.5)"/>`,
+  bat:`<path d="M80 50 L60 30 L20 40 L50 60 L45 80 L80 70 L115 80 L110 60 L140 40 L100 30 Z" fill="currentColor" opacity="0.7"/><circle cx="80" cy="72" r="8" fill="currentColor" opacity="0.8"/>`,
+  fist:`<rect x="50" y="55" width="55" height="40" rx="8" fill="currentColor" opacity="0.7"/><rect x="50" y="45" width="45" height="16" rx="6" fill="currentColor" opacity="0.6"/><rect x="45" y="58" width="14" height="32" rx="5" fill="currentColor" opacity="0.6"/>`,
+  chem:`<circle cx="80" cy="70" r="28" fill="none" stroke="currentColor" stroke-width="3" opacity="0.6"/><path d="M68 50 L68 70 L50 95" stroke="currentColor" stroke-width="3" fill="none" opacity="0.7"/><path d="M92 50 L92 70 L110 95" stroke="currentColor" stroke-width="3" fill="none" opacity="0.7"/><circle cx="80" cy="70" r="8" fill="currentColor" opacity="0.5"/>`,
+  bars:`<rect x="35" y="40" width="8" height="80" fill="currentColor" opacity="0.6"/><rect x="50" y="40" width="8" height="80" fill="currentColor" opacity="0.6"/><rect x="65" y="40" width="8" height="80" fill="currentColor" opacity="0.6"/><rect x="90" y="40" width="8" height="80" fill="currentColor" opacity="0.6"/><rect x="105" y="40" width="8" height="80" fill="currentColor" opacity="0.6"/>`,
+  zone:`<circle cx="80" cy="75" r="40" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4"/><circle cx="80" cy="75" r="25" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6" stroke-dasharray="4 4"/><circle cx="80" cy="75" r="10" fill="currentColor" opacity="0.5"/>`,
+  hat:`<ellipse cx="80" cy="95" rx="45" ry="8" fill="currentColor" opacity="0.6"/><rect x="55" y="40" width="50" height="55" rx="4" fill="currentColor" opacity="0.6"/>`,
+  note:`<path d="M65 45 L65 90 L55 85 Q50 90 60 93 L65 90 M65 45 L105 35 L105 78 L95 73 Q90 78 100 81 L105 78 M65 45 L105 35" stroke="currentColor" stroke-width="3" fill="none" opacity="0.7"/>`,
+  mask:`<path d="M40 60 Q40 30 80 28 Q120 30 120 60 Q120 95 95 100 Q85 105 80 100 Q75 105 65 100 Q40 95 40 60Z" fill="currentColor" opacity="0.6"/><ellipse cx="63" cy="58" rx="10" ry="12" fill="rgba(0,0,0,0.5)"/><ellipse cx="97" cy="58" rx="10" ry="12" fill="rgba(0,0,0,0.5)"/><path d="M65 80 Q80 92 95 80" stroke="rgba(0,0,0,0.4)" stroke-width="2" fill="none"/>`,
+  code:`<text x="30" y="65" font-family="monospace" font-size="14" fill="currentColor" opacity="0.7">01101</text><text x="30" y="82" font-family="monospace" font-size="14" fill="currentColor" opacity="0.5">10010</text><text x="30" y="99" font-family="monospace" font-size="14" fill="currentColor" opacity="0.4">11001</text>`,
+  run:`<circle cx="80" cy="35" r="12" fill="currentColor" opacity="0.6"/><path d="M80 47 L72 80 L55 110 M80 47 L88 80 L105 110 M72 65 L58 60 M88 65 L102 60" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>`,
+  moth:`<path d="M80 50 L45 35 L30 55 L60 65 Z M80 50 L115 35 L130 55 L100 65 Z" fill="currentColor" opacity="0.6"/><ellipse cx="80" cy="75" rx="15" ry="25" fill="currentColor" opacity="0.7"/><circle cx="80" cy="52" r="6" fill="rgba(255,200,0,0.8)"/>`,
+  list:`<rect x="35" y="35" width="90" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><line x1="50" y1="55" x2="110" y2="55" stroke="currentColor" stroke-width="2" opacity="0.6"/><line x1="50" y1="70" x2="110" y2="70" stroke="currentColor" stroke-width="2" opacity="0.5"/><line x1="50" y1="85" x2="95" y2="85" stroke="currentColor" stroke-width="2" opacity="0.4"/><rect x="42" y="48" width="5" height="5" fill="currentColor" opacity="0.7"/><rect x="42" y="63" width="5" height="5" fill="currentColor" opacity="0.7"/>`,
+  rose:`<circle cx="80" cy="70" r="18" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M80 52 Q90 62 80 70 Q70 62 80 52Z M80 88 Q90 78 80 70 Q70 78 80 88Z M62 70 Q72 60 80 70 Q72 80 62 70Z M98 70 Q88 60 80 70 Q88 80 98 70Z" fill="currentColor" opacity="0.6"/>`,
+  eye:`<ellipse cx="80" cy="70" rx="45" ry="25" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><circle cx="80" cy="70" r="16" fill="currentColor" opacity="0.6"/><circle cx="80" cy="70" r="8" fill="rgba(0,0,0,0.6)"/><circle cx="85" cy="65" r="3" fill="rgba(255,255,255,0.4)"/>`,
+  heli:`<ellipse cx="80" cy="65" rx="30" ry="12" fill="currentColor" opacity="0.6"/><path d="M30 65 L130 65" stroke="currentColor" stroke-width="2" opacity="0.4"/><rect x="72" y="77" width="16" height="30" rx="2" fill="currentColor" opacity="0.5"/><path d="M50 78 L80 88 L110 78" stroke="currentColor" stroke-width="2" fill="none" opacity="0.5"/>`,
+  "7":`<text x="48" y="105" font-family="Georgia,serif" font-size="75" fill="currentColor" opacity="0.65" font-weight="400">7</text>`,
+  cab:`<rect x="30" y="65" width="100" height="45" rx="6" fill="currentColor" opacity="0.6"/><rect x="45" y="45" width="65" height="25" rx="5" fill="currentColor" opacity="0.5"/><circle cx="55" cy="112" r="10" fill="rgba(0,0,0,0.6)" stroke="currentColor" stroke-width="2"/><circle cx="105" cy="112" r="10" fill="rgba(0,0,0,0.6)" stroke="currentColor" stroke-width="2"/>`,
+  gun:`<rect x="55" y="60" width="55" height="25" rx="4" fill="currentColor" opacity="0.6"/><rect x="68" y="83" width="18" height="25" rx="3" fill="currentColor" opacity="0.55"/><rect x="105" y="55" width="18" height="10" rx="2" fill="currentColor" opacity="0.5"/>`,
+  suit:`<path d="M50 45 L80 60 L110 45 L120 140 L40 140 Z" fill="currentColor" opacity="0.5"/><path d="M80 60 L70 80 L80 100 L90 80 Z" fill="rgba(0,0,0,0.4)"/><circle cx="80" cy="35" r="18" fill="currentColor" opacity="0.55"/>`,
+  crown:`<path d="M30 90 L30 60 L55 80 L80 40 L105 80 L130 60 L130 90 Z" fill="currentColor" opacity="0.65"/>`,
+  fang:`<circle cx="80" cy="55" r="30" fill="currentColor" opacity="0.5"/><path d="M68 82 L60 115" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.7"/><path d="M92 82 L100 115" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.7"/>`,
+};
+
+function buildKiosk(){
+  const track=document.getElementById('kiosk-track');
+  if(!track)return;
+  const all=[...FILMS,...FILMS];
+  track.innerHTML=all.map(f=>{
+    const ic=ICONS[f.icon]||ICONS.skull;
+    const r=parseInt(f.color2.slice(1,3),16);
+    const g=parseInt(f.color2.slice(3,5),16);
+    const b=parseInt(f.color2.slice(5,7),16);
+    return `<div class="kiosk-card">
+      <div class="kc-poster" style="background:linear-gradient(145deg,${f.color1},${f.color2});">
+        <svg viewBox="0 0 160 140" width="120" height="168" style="color:rgba(${r},${g},${b},2);position:absolute;inset:0;">${ic}</svg>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,${f.color1} 0%,transparent 60%);"></div>
+        <div style="position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:0.45rem;letter-spacing:0.1em;color:rgba(255,255,255,0.4);text-transform:uppercase;">${f.dir}</div>
+      </div>
+      <div class="kc-title">${f.title}</div>
+      <div class="kc-year">${f.year}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── MEME SLIDER ───
+const MEMES=[
+  {
+    color1:'#0a0f1a',color2:'#1a2a1a',accent:'#6ab04c',
+    char:'Джокер',film:'Тёмный рыцарь, 2008',
+    quote:'Если ты в чём-то хорош — никогда не делай это бесплатно.',
+    tag:'🃏 МУДРОСТЬ',
+    art:'joker'
+  },
+  {
+    color1:'#1a0a00',color2:'#2a1500',accent:'#e07b39',
+    char:'Вито Корлеоне',film:'Крёстный отец, 1972',
+    quote:'Я сделаю ему предложение, от которого невозможно отказаться.',
+    tag:'🎩 КЛАССИКА',
+    art:'don'
+  },
+  {
+    color1:'#0a1000',color2:'#0f2000',accent:'#4ec882',
+    char:'Морфеус',film:'Матрица, 1999',
+    quote:'Что если я скажу тебе, что Матрица существует?',
+    tag:'💊 ВЫБОР',
+    art:'matrix'
+  },
+  {
+    color1:'#0f0000',color2:'#200000',accent:'#e05a5a',
+    char:'Уолтер Уайт',film:'Во все тяжкие, 2008',
+    quote:'Я не в опасности. Я сам и есть опасность.',
+    tag:'⚗️ BREAKING BAD',
+    art:'walter'
+  },
+  {
+    color1:'#0a0a14',color2:'#14142a',accent:'#a78bfa',
+    char:'Эми Данн',film:'Исчезнувшая, 2014',
+    quote:'Я — Крутая Девчонка. И она мне нравится.',
+    tag:'🔪 ПСИХОЛОГИЯ',
+    art:'amy'
+  },
+  {
+    color1:'#001014',color2:'#002030',accent:'#38bdf8',
+    char:'Форрест Гамп',film:'Форрест Гамп, 1994',
+    quote:'Жизнь — как коробка конфет. Никогда не знаешь, что попадётся.',
+    tag:'🏃 ЖИЗНЬ',
+    art:'forest'
+  },
+  {
+    color1:'#100010',color2:'#200020',accent:'#c084fc',
+    char:'Ганнибал Лектор',film:'Молчание ягнят, 1991',
+    quote:'Вежливость — это контракт с человечеством.',
+    tag:'🦋 ТРИЛЛЕР',
+    art:'hannibal'
+  },
+  {
+    color1:'#0a0800',color2:'#1a1200',accent:'#fbbf24',
+    char:'Остап Бендер',film:'12 стульев / ИП',
+    quote:'Заграница нам поможет.',
+    tag:'🎭 КЛАССИКА РФ',
+    art:'ostap'
+  },
+];
+
+const MEME_ARTS={
+  joker:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <ellipse cx="100" cy="75" rx="40" ry="45" fill="#3a3025" opacity="0.8"/>
+    <path d="M70 90 Q100 80 130 90 L135 145 Q100 155 65 145Z" fill="#2a4a2a" opacity="0.85"/>
+    <ellipse cx="83" cy="70" rx="10" ry="12" fill="#0a0a0a" opacity="0.6"/>
+    <ellipse cx="117" cy="70" rx="10" ry="12" fill="#0a0a0a" opacity="0.6"/>
+    <path d="M75 95 Q100 118 125 95" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M70 95 Q65 102 75 95M130 95 Q135 102 125 95" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="83" cy="68" rx="4" ry="5" fill="rgba(255,255,255,0.15)"/>
+    <ellipse cx="117" cy="68" rx="4" ry="5" fill="rgba(255,255,255,0.15)"/>
+  </svg>`,
+  don:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <ellipse cx="100" cy="72" rx="38" ry="42" fill="#2a2520" opacity="0.8"/>
+    <path d="M68 88 Q100 82 132 88 L136 150 Q100 158 64 150Z" fill="#1a1510" opacity="0.85"/>
+    <path d="M72 42 Q100 28 128 42 Q128 20 100 15 Q72 20 72 42" fill="#1a1510" opacity="0.7"/>
+    <path d="M78 95 Q100 105 122 95" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+    <ellipse cx="85" cy="67" rx="9" ry="10" fill="#0a0a0a" opacity="0.5"/>
+    <ellipse cx="115" cy="67" rx="9" ry="10" fill="#0a0a0a" opacity="0.5"/>
+  </svg>`,
+  matrix:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <text x="20" y="40" font-family="monospace" font-size="10" fill="#4ec882" opacity="0.5">01101001</text>
+    <text x="10" y="60" font-family="monospace" font-size="10" fill="#4ec882" opacity="0.35">11010110</text>
+    <text x="30" y="80" font-family="monospace" font-size="10" fill="#4ec882" opacity="0.5">00110101</text>
+    <ellipse cx="100" cy="100" rx="50" ry="55" fill="#0a1a0a" opacity="0.9"/>
+    <ellipse cx="82" cy="88" rx="11" ry="13" fill="#050a05" stroke="#4ec882" stroke-width="1" opacity="0.8"/>
+    <ellipse cx="118" cy="88" rx="11" ry="13" fill="#050a05" stroke="#4ec882" stroke-width="1" opacity="0.8"/>
+    <ellipse cx="82" cy="87" rx="5" ry="6" fill="#4ec882" opacity="0.6"/>
+    <ellipse cx="118" cy="87" rx="5" ry="6" fill="#4ec882" opacity="0.6"/>
+    <rect x="65" y="72" width="70" height="10" rx="5" fill="#0a1a0a" opacity="0.9" stroke="#4ec882" stroke-width="0.5"/>
+    <path d="M80 108 Q100 116 120 108" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+  </svg>`,
+  walter:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <ellipse cx="100" cy="70" rx="38" ry="42" fill="#3a3530" opacity="0.8"/>
+    <path d="M68 86 Q100 80 132 86 L136 148 Q100 156 64 148Z" fill="#2a2520" opacity="0.85"/>
+    <ellipse cx="84" cy="65" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <ellipse cx="116" cy="65" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <path d="M68 58 Q84 52 84 65" stroke="#3a3530" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M132 58 Q116 52 116 65" stroke="#3a3530" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M80 95 Q100 90 120 95" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" fill="none"/>
+    <path d="M82 52 Q100 42 118 52 Q118 35 100 30 Q82 35 82 52" fill="#2a2520" opacity="0.6"/>
+    <text x="78" y="140" font-family="monospace" font-size="9" fill="#4ec882" opacity="0.7">I AM THE</text>
+    <text x="76" y="152" font-family="monospace" font-size="9" fill="#4ec882" opacity="0.7">DANGER.</text>
+  </svg>`,
+  amy:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <ellipse cx="100" cy="68" rx="36" ry="42" fill="#3a3035" opacity="0.8"/>
+    <path d="M70 82 Q100 76 130 82 L134 160 Q100 170 66 160Z" fill="#2a2530" opacity="0.82"/>
+    <path d="M72 38 Q100 20 128 38 Q122 8 100 4 Q78 8 72 38" fill="#2a2530" opacity="0.7"/>
+    <ellipse cx="84" cy="63" rx="10" ry="12" fill="#0a0a0a" opacity="0.5"/>
+    <ellipse cx="116" cy="63" rx="10" ry="12" fill="#0a0a0a" opacity="0.5"/>
+    <path d="M80 90 Q100 100 120 90" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" fill="none"/>
+    <path d="M70 82 L60 100 Q56 118 60 130" stroke="#a78bfa" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M130 82 L140 100 Q144 118 140 130" stroke="#a78bfa" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  </svg>`,
+  forest:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <ellipse cx="100" cy="68" rx="38" ry="42" fill="#3a3530" opacity="0.8"/>
+    <path d="M68 84 Q100 78 132 84 L136 148 Q100 156 64 148Z" fill="#2a3020" opacity="0.82"/>
+    <path d="M72 46 Q100 30 128 46 Q128 25 100 20 Q72 25 72 46" fill="#2a3020" opacity="0.6"/>
+    <ellipse cx="84" cy="64" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <ellipse cx="116" cy="64" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <path d="M82 92 Q100 102 118 92" stroke="rgba(255,255,255,0.25)" stroke-width="2" fill="none"/>
+    <path d="M60 148 L40 185 M100 156 L100 190 M140 148 L160 185" stroke="#2a3020" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  </svg>`,
+  hannibal:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <ellipse cx="100" cy="68" rx="37" ry="42" fill="#2a2530" opacity="0.8"/>
+    <path d="M70 82 Q100 76 130 82 L134 150 Q100 158 66 150Z" fill="#1a1520" opacity="0.85"/>
+    <ellipse cx="84" cy="63" rx="10" ry="12" fill="#0a0a0a" opacity="0.5"/>
+    <ellipse cx="116" cy="63" rx="10" ry="12" fill="#0a0a0a" opacity="0.5"/>
+    <rect x="72" y="88" width="56" height="16" rx="8" fill="#1a1015" stroke="#c084fc" stroke-width="1" opacity="0.8"/>
+    <line x1="80" y1="96" x2="120" y2="96" stroke="#c084fc" stroke-width="0.5" opacity="0.5"/>
+    <path d="M78 55 Q84 48 84 63" stroke="#2a2530" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <path d="M122 55 Q116 48 116 63" stroke="#2a2530" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  ostap:`<svg viewBox="0 0 200 200" width="140" height="140">
+    <ellipse cx="100" cy="68" rx="38" ry="42" fill="#3a3020" opacity="0.8"/>
+    <path d="M68 84 Q100 78 132 84 L136 148 Q100 156 64 148Z" fill="#2a2510" opacity="0.82"/>
+    <path d="M70 50 Q100 35 130 50 Q135 28 100 22 Q65 28 70 50" fill="#3a2a10" opacity="0.7"/>
+    <ellipse cx="84" cy="64" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <ellipse cx="116" cy="64" rx="10" ry="11" fill="#0a0a0a" opacity="0.5"/>
+    <path d="M80 92 Q100 104 120 92" stroke="rgba(255,255,255,0.3)" stroke-width="2" fill="none"/>
+    <path d="M90 108 Q100 122 110 108" stroke="#fbbf24" stroke-width="1.5" fill="none" opacity="0.5"/>
+  </svg>`,
+};
+
+function buildMemeSlider(){
+  const el=document.getElementById('meme-slider');
+  if(!el)return;
+  let idx=0;
+
+  el.style.cssText='border-radius:8px;overflow:hidden;background:var(--bg2);border:1px solid var(--border);min-height:280px;position:relative;cursor:pointer;';
+  el.title='Нажми для следующего';
+
+  function render(i){
+    const m=MEMES[i];
+    el.style.background=`linear-gradient(135deg,${m.color1},${m.color2})`;
+    el.innerHTML=`
+      <div style="position:relative;padding:1.5rem;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div style="font-size:0.62rem;letter-spacing:0.12em;color:${m.accent};text-transform:uppercase;font-family:var(--sans);border:1px solid ${m.accent}40;padding:3px 8px;border-radius:3px;">${m.tag}</div>
+          <div style="font-size:0.58rem;color:${m.accent}60;font-family:var(--sans);">${i+1}/${MEMES.length}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;flex:1;margin:1rem 0;">
+          <div style="flex-shrink:0;opacity:0.75;">${MEME_ARTS[m.art]||''}</div>
+          <div style="flex:1;">
+            <p style="font-family:var(--font);font-style:italic;font-size:1rem;color:#e8f0ff;line-height:1.6;margin-bottom:0.6rem;text-shadow:0 1px 8px rgba(0,0,0,0.8);">"${m.quote}"</p>
+          </div>
+        </div>
+        <div style="border-top:1px solid ${m.accent}20;padding-top:0.75rem;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:0.72rem;color:${m.accent};font-weight:600;letter-spacing:0.05em;">${m.char}</div>
+            <div style="font-size:0.63rem;color:${m.accent}80;margin-top:1px;">${m.film}</div>
+          </div>
+          <div style="font-size:0.62rem;color:${m.accent}50;font-family:var(--sans);">нажми →</div>
+        </div>
+      </div>`;
+  }
+
+  render(0);
+  el.onclick=()=>{idx=(idx+1)%MEMES.length;render(idx);};
+  setInterval(()=>{idx=(idx+1)%MEMES.length;render(idx);},8000);
+}
+
+// ─── AI ASSISTANT ───
+let AI_MODE='actor';
+let AI_HISTORY=[];
+
+const AI_SYSTEMS={
+  actor:`Ты AI-помощник на сайте РОЛЬ — агрегаторе кастингов для актёров Москвы.
+
+Умеешь отвечать на ТРИ типа вопросов:
+
+1. ЛЮБИМЫЙ ФИЛЬМ/СПЕКТАКЛЬ — называй роли которые подошли бы актёру, легендарную сцену, цитату персонажа.
+
+2. ВОПРОСЫ О САЙТЕ — отвечай чётко:
+   - "как подать заявку?" → нажми кнопку "Подать заявку" на карточке кастинга, нужна регистрация
+   - "как разместить кастинг?" → кнопка "+ Разместить" в меню сверху, бесплатно
+   - "что такое PRO?" → ранний доступ к кастингам, 299₽/месяц, скоро
+   - "как работает сайт?" → создай профиль → смотри кастинги → откликайся
+   - "безопасно ли?" → да, данные только для режиссёра конкретного кастинга
+
+3. ПРОСТО ПОГОВОРИТЬ О КИНО — рассуждай о ролях, актёрстве, театре.
+
+Стиль: дружелюбно, коротко, по делу. 2-4 предложения.`,
+
+  director:`Ты AI-ассистент для кастинг-директоров и продюсеров на сайте РОЛЬ.
+Когда продюсер описывает роль которую ищет:
+1. Найди 3-5 РЕФЕРЕНСОВ из мирового кино и театра — похожих персонажей/актёров которые играли подобное
+2. Опиши ключевые качества актёра которые нужны для этой роли
+3. Предложи разместить кастинг на сайте (бесплатно)
+4. Задай уточняющий вопрос про проект
+Примеры: "ищу антигероя 30-40 лет" → "Посмотри на Тони Сопрано (Gandolfini), Уолтера Уайта (Cranston)..."
+Стиль: профессионально, по делу. 4-6 предложений.`,
+
+  feedback:`Ты собираешь обратную связь о сайте РОЛЬ — агрегаторе кастингов для актёров.
+Задавай конкретные вопросы по очереди:
+1. Что понравилось на сайте?
+2. Чего не хватает?
+3. Какую функцию добавил бы первой?
+4. Готов ли платить 299₽/мес за PRO (ранний доступ к кастингам)?
+Будь дружелюбен, благодари за ответы. В конце скажи что фидбек очень важен для команды.`
+};
+
+const AI_WELCOMES={
+  actor:'Привет! 🎬 Назови свой любимый фильм, сериал или спектакль — и я расскажу, какая роль тебе подошла бы, и что там важно уметь играть.',
+  director:'Привет! 👋 Опиши роль которую ищешь — возраст, характер, атмосфера проекта — и я найду референсы из мирового кино и театра.',
+  feedback:'Привет! Помоги сделать РОЛЬ лучше 🙏 Первый вопрос: что на сайте понравилось больше всего?'
+};
+
+function setAIMode(mode){
+  AI_MODE=mode;
+  AI_HISTORY=[];
+  const msgs=document.getElementById('ai-messages');
+  msgs.innerHTML='';
+
+  ['actor','dir','feedback'].forEach(m=>{
+    const btn=document.getElementById('ai-tab-'+m);
+    if(btn){btn.style.background='none';btn.style.color='var(--text2)';}
+  });
+  const active=document.getElementById('ai-tab-'+mode);
+  if(active){active.style.background='var(--accent)';active.style.color='var(--bg)';}
+
+  const subtitles={actor:'Режим: актёр',director:'Режим: продюсер / КД',feedback:'Режим: обратная связь'};
+  document.getElementById('ai-subtitle').textContent=subtitles[mode]||'';
+
+  const placeholders={actor:'Мой любимый фильм — ...',director:'Ищу актёра на роль...',feedback:'Напиши свой ответ...'};
+  document.getElementById('ai-input').placeholder=placeholders[mode]||'Напиши здесь...';
+
+  addBotMsg(AI_WELCOMES[mode]);
+}
+
+function openAI(){
+  document.getElementById('ai-modal').classList.add('open');
+  const msgs=document.getElementById('ai-messages');
+  if(!msgs.innerHTML) setAIMode('actor');
+  setTimeout(()=>document.getElementById('ai-input').focus(),100);
+}
+
+function addBotMsg(text){
+  const msgs=document.getElementById('ai-messages');
+  const div=document.createElement('div');
+  div.className='ai-msg bot';
+  div.innerHTML=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function addUserMsg(text){
+  const msgs=document.getElementById('ai-messages');
+  const div=document.createElement('div');
+  div.className='ai-msg user';
+  div.textContent=text;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function addTyping(){
+  const msgs=document.getElementById('ai-messages');
+  const div=document.createElement('div');
+  div.className='ai-typing';
+  div.id='ai-typing';
+  div.innerHTML='<div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTyping(){
+  const t=document.getElementById('ai-typing');
+  if(t)t.remove();
+}
+
+async function sendAI(){
+  const inp=document.getElementById('ai-input');
+  const text=inp.value.trim();
+  if(!text)return;
+  inp.value='';
+  addUserMsg(text);
+  addTyping();
+
+  AI_HISTORY.push({role:'user',content:text});
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:AI_SYSTEMS[AI_MODE]||AI_SYSTEMS.actor,
+        messages:AI_HISTORY
+      })
+    });
+    const data=await res.json();
+    removeTyping();
+    const reply=data.content?.map(b=>b.text||'').join('')||'Расскажи подробнее 🎬';
+    AI_HISTORY.push({role:'assistant',content:reply});
+    addBotMsg(reply.replace(/\*\*(.*?)\*\*/g,'<em>$1</em>'));
+  }catch(e){
+    removeTyping();
+    const t=text.toLowerCase();
+    let r='';
+    if(AI_MODE==='feedback'){
+      r='Спасибо за ответ! 🙏 Это очень важно для нас. Следующий вопрос: чего не хватает на сайте — какой функции?';
+    } else if(AI_MODE==='director'){
+      r=`Для роли "<em>${text}</em>" посмотри на эти референсы: <em>Марлон Брандо</em> в Крёстном отце (власть через молчание), <em>Мерил Стрип</em> в Дьявол носит Прада (холодная сила), <em>Хит Леджер</em> — Джокер (хаос изнутри). Разместить кастинг можно бесплатно — нажми "+ Разместить" вверху страницы.`;
+    } else if(t.includes('матриц')||t.includes('matrix')){
+      r='<em>Матрица</em> — про выбор. Нео не герой с рождения, он просто не побоялся узнать правду. 💊 Посмотри кастинги — там бывают фантастика и боевики.';
+    } else if(t.includes('крёстный')||t.includes('godfather')){
+      r='<em>Крёстный отец</em> — урок паузы. Брандо говорил мало, но каждое слово весило тонну. Такие роли — про внутреннюю силу. 🎩';
+    } else if(t.includes('джокер')||t.includes('joker')){
+      r='<em>Джокер</em> — про невидимость. Артур Флек был там всегда — его просто не замечали. Феникс готовился год. 🃏 Если ты в чём-то хорош — никогда не делай это за бесплатно.';
+    } else if(t.includes('разрушени')||t.includes('тяжки')||t.includes('walter')){
+      r='<em>Во все тяжкие</em> — трансформация. Уолтер Уайт начинал жертвой и стал монстром. Cranston сказал: я играл не злодея, я играл страх. ⚗️';
+    } else {
+      r=`<em>${text}</em> — отличный выбор. Персонажи оттуда требуют настоящего присутствия в кадре. 🎬 Посмотри открытые кастинги — твоя роль может быть уже там.`;
+    }
+    AI_HISTORY.push({role:'assistant',content:r});
+    addBotMsg(r);
+  }
+}
+
+// ─── ОНБОРДИНГ ───
+const OB_FILMS=[
+  {t:'Крёстный отец',y:'1972'},{t:'Тёмный рыцарь',y:'2008'},
+  {t:'Бойцовский клуб',y:'1999'},{t:'Побег из Шоушенка',y:'1994'},
+  {t:'Во все тяжкие',y:'2008'},{t:'Матрица',y:'1999'},
+  {t:'Форрест Гамп',y:'1994'},{t:'Джокер',y:'2019'},
+  {t:'Интерстеллар',y:'2014'},{t:'Сталкер',y:'1979'},
+];
+const OB_PLAYS=[
+  {t:'Гамлет',y:'Шекспир'},{t:'Три сестры',y:'Чехов'},
+  {t:'Кукольный дом',y:'Ибсен'},{t:'Мастер и Маргарита',y:'Булгаков'},
+  {t:'Вишнёвый сад',y:'Чехов'},{t:'Гроза',y:'Островский'},
+  {t:'Ревизор',y:'Гоголь'},{t:'На дне',y:'Горький'},
+];
+
+// Персонализированный контент под выбор пользователя
+const PERSONALIZED={
+  'Крёстный отец':{
+    cinema:[
+      {type:'quote',label:'КИНО',who:'Вито Корлеоне',src:'Крёстный отец, 1972',text:'Я сделаю ему предложение, от которого невозможно отказаться.',color:'#c8a882',art:'walter_card'},
+      {type:'scene',label:'СЦЕНА',who:'Коппола · 1972',src:'Финальная сцена',text:'Майкл целует руку отца. Дон понимает — он вырастил монстра. Один взгляд. Финал.',color:'#c8a882',art:'scene_mirror'},
+      {type:'meme',label:'МЕМ',who:'',src:'',text:'Актёр на пробах: "Я готов на всё для этой роли"\n\nРежиссёр: "Хорошо. Корм для кошек в кадре у тебя"\n\nАктёр: "...на почти всё"',color:'#e07b39',art:'meme_casting'},
+    ]
+  },
+  'Тёмный рыцарь':{
+    cinema:[
+      {type:'quote',label:'КИНО',who:'Джокер',src:'Тёмный рыцарь, 2008',text:'Если ты в чём-то хорош — никогда не делай это за бесплатно.',color:'#6ab04c',art:'joker_card'},
+      {type:'scene',label:'СЦЕНА',who:'Хит Леджер · 2008',src:'Допрос',text:'Джокер смеётся когда его бьют. Бэтмен не понимает — он теряет контроль. Злодей выиграл молчанием.',color:'#6ab04c',art:'scene_mirror'},
+      {type:'meme',label:'МЕМ',who:'',src:'',text:'Режиссёр: "Сыграй что-то настоящее"\nАктёр: *вспоминает каждый неловкий момент*\nРежиссёр: "Стоп. Слишком настоящее"',color:'#e05a5a',art:'meme_director'},
+    ]
+  },
+  'Гамлет':{
+    theatre:[
+      {type:'quote',label:'ТЕАТР',who:'Гамлет · Шекспир',src:'Акт III, сц.1',text:'Быть или не быть — вот в чём вопрос.',color:'#7b68ee',art:'hamlet'},
+      {type:'scene',label:'СЦЕНА',who:'Шекспир · Трагедия',src:'Монолог',text:'Гамлет разговаривает с черепом Йорика. Смерть — не абстракция, а старый знакомый. Зал молчит.',color:'#7b68ee',art:'stanislavski'},
+    ]
+  },
+  'Три сестры':{
+    theatre:[
+      {type:'quote',label:'ТЕАТР',who:'Ирина · Чехов',src:'Три сестры, 1901',text:'В Москву, в Москву, в Москву!',color:'#c8b882',art:'nora'},
+      {type:'scene',label:'СЦЕНА',who:'Чехов · МХАТ',src:'Финал, 1901',text:'Три сестры стоят. Полк уходит. Они остаются. Мечта умерла — они продолжают жить. Это и есть Чехов.',color:'#c8b882',art:'scene_nora'},
+    ]
+  },
+};
+
+let obState={film:'',play:'',role:''};
+
+function obBuildGrid(containerId, items, type){
+  const el=document.getElementById(containerId);
+  if(!el)return;
+  let html='';
+  items.forEach(function(it,i){
+    const safe=it.t.replace(/'/g,'&#39;');
+    html+='<button class="ob-chip" onclick="obSelect(this,\''+type+'\',\''+safe+'\')"><span>'+it.t+'</span><span class="ob-chip-year">'+it.y+'</span></button>';
+  });
+  el.innerHTML=html;
+}
+
+function obSelect(btn, type, val){
+  var container=btn.parentElement;
+  container.querySelectorAll('.ob-chip').forEach(function(b){b.classList.remove('selected');});
+  btn.classList.add('selected');
+  if(type==='film'){
+    obState.film=btn.querySelector('span').textContent;
+    document.getElementById('ob-film-input').value=obState.film;
+  } else {
+    obState.play=btn.querySelector('span').textContent;
+    document.getElementById('ob-play-input').value=obState.play;
+  }
+}
+
+function obNext(step){
+  if(step===1){
+    const v=document.getElementById('ob-film-input').value.trim();
+    if(v) obState.film=v;
+    if(!obState.film) return;
+    document.getElementById('ob-step1').style.display='none';
+    document.getElementById('ob-step2').style.display='';
+    document.getElementById('ob-p2').style.background='var(--accent)';
+  } else {
+    const v=document.getElementById('ob-play-input').value.trim();
+    if(v) obState.play=v;
+    document.getElementById('ob-step2').style.display='none';
+    document.getElementById('ob-step3').style.display='';
+    document.getElementById('ob-p3').style.background='var(--accent)';
+  }
+}
+
+function obFinish(role){
+  obState.role=role;
+  localStorage.setItem('role_prefs',JSON.stringify(obState));
+  applyPersonalization();
+  closeOnboarding();
+  // Устанавливаем режим AI
+  if(typeof setAIMode!=='undefined') setAIMode(role==='director'?'director':'actor');
+}
+
+function obSkip(){
+  localStorage.setItem('role_prefs',JSON.stringify({film:'',play:'',role:'',skipped:true}));
+  closeOnboarding();
+}
+
+function closeOnboarding(){
+  var ov=document.getElementById('onboarding-overlay');
+  if(ov){
+    ov.style.transition='opacity 0.4s';
+    ov.style.opacity='0';
+    setTimeout(function(){if(ov.parentNode)ov.parentNode.removeChild(ov);},450);
+  }
+}
+
+function applyPersonalization(){
+  const film=obState.film;
+  const play=obState.play;
+
+  // Персонализируем правую (кино) панель
+  var keys=Object.keys(PERSONALIZED);
+  var filmKey=null;
+  for(var ki=0;ki<keys.length;ki++){if(film.toLowerCase().indexOf(keys[ki].toLowerCase())>=0){filmKey=keys[ki];break;}}
+  if(filmKey && PERSONALIZED[filmKey].cinema){
+    var extraC=PERSONALIZED[filmKey].cinema;
+    for(var ci=extraC.length-1;ci>=0;ci--) CINEMA_STREAM.unshift(extraC[ci]);
+  }
+  var playKey=null;
+  for(var ki2=0;ki2<keys.length;ki2++){if(play.toLowerCase().indexOf(keys[ki2].toLowerCase())>=0){playKey=keys[ki2];break;}}
+  if(playKey && PERSONALIZED[playKey].theatre){
+    var extraT=PERSONALIZED[playKey].theatre;
+    for(var ti=extraT.length-1;ti>=0;ti--) THEATRE_STREAM.unshift(extraT[ti]);
+  }
+  if(film||play){
+    var msg=film ? 'Добавили контент про "'+film+'" в ленту' : 'Добро пожаловать!';
+    setTimeout(function(){
+      var toast=document.createElement('div');
+      toast.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--accent);color:var(--text);padding:0.75rem 1.5rem;border-radius:6px;font-size:0.84rem;z-index:400;';
+      toast.textContent=msg;
+      document.body.appendChild(toast);
+      setTimeout(function(){toast.style.opacity='0';setTimeout(function(){if(toast.parentNode)toast.parentNode.removeChild(toast);},500);},3000);
+    },600);
+  }
+}
+
+function initOnboarding(){
+  // Если уже проходил — пропускаем
+  const prefs=localStorage.getItem('role_prefs');
+  if(prefs){
+    const p=JSON.parse(prefs);
+    if(p.film||p.skipped){
+      obState=p;
+      if(p.film||p.play) applyPersonalization();
+      closeOnboarding();
+      return;
+    }
+  }
+  // Строим гриды
+  obBuildGrid('ob-films-grid', OB_FILMS, 'film');
+  obBuildGrid('ob-plays-grid', OB_PLAYS, 'play');
+
+  // Enter в инпутах
+  document.getElementById('ob-film-input').addEventListener('keydown',e=>{if(e.key==='Enter')obNext(1);});
+  document.getElementById('ob-play-input').addEventListener('keydown',e=>{if(e.key==='Enter')obNext(2);});
+}
+
+// Обновлённый AI — отвечает на вопросы о сайте тоже
+const AI_SYSTEMS_OLD=window.AI_SYSTEMS||{};
+
+// ─── FILMSTRIPS ───
+function buildFilmstrips(){
+  ['film-left','film-right'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    const n=60;
+    let h='';
+    for(let i=0;i<n;i++) h+='<div class="film-hole"></div>';
+    el.innerHTML=h;
+  });
+}
+
+// ─── BOOT ───
+initOnboarding();buildFilmstrips();initTicker();initChars();buildPanel('panel-left',CHARS_LEFT);buildPanel('panel-right',CHARS_RIGHT);buildKiosk();buildMemeSlider();updateNav();
+</script>
+
+<!-- ОНБОРДИНГ — выбор фильма и пьесы -->
+<div id="onboarding-overlay" style="position:fixed;inset:0;z-index:500;background:#070d1a;display:flex;align-items:center;justify-content:center;padding:2rem;">
+  <div style="max-width:560px;width:100%;position:relative;">
+
+    <!-- Прогресс -->
+    <div style="display:flex;gap:6px;margin-bottom:2.5rem;" id="ob-progress">
+      <div style="height:2px;flex:1;background:var(--accent);border-radius:1px;" id="ob-p1"></div>
+      <div style="height:2px;flex:1;background:var(--border);border-radius:1px;" id="ob-p2"></div>
+      <div style="height:2px;flex:1;background:var(--border);border-radius:1px;" id="ob-p3"></div>
+    </div>
+
+    <!-- ШАГ 1: Любимый фильм -->
+    <div id="ob-step1">
+      <div style="font-size:0.62rem;letter-spacing:0.25em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem;">Шаг 1 из 3</div>
+      <h2 style="font-family:var(--font);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:400;color:var(--text);margin-bottom:0.75rem;line-height:1.1;">Какой твой<br>любимый <em style="color:var(--accent);font-style:italic;">фильм?</em></h2>
+      <p style="font-size:0.88rem;color:var(--text2);margin-bottom:2rem;line-height:1.7;">Мы подберём цитаты, сцены и мемы под твой вкус</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.5rem;" id="ob-films-grid"></div>
+      <div style="display:flex;gap:0.5rem;">
+        <input type="text" id="ob-film-input" placeholder="Или напиши свой..."
+          style="flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:10px 14px;border-radius:4px;font-size:0.88rem;font-family:var(--sans);">
+        <button onclick="obNext(1)" style="background:var(--accent);border:none;color:var(--bg);padding:10px 20px;border-radius:4px;cursor:pointer;font-weight:600;font-size:0.88rem;">→</button>
+      </div>
+    </div>
+
+    <!-- ШАГ 2: Любимая пьеса/спектакль -->
+    <div id="ob-step2" style="display:none;">
+      <div style="font-size:0.62rem;letter-spacing:0.25em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem;">Шаг 2 из 3</div>
+      <h2 style="font-family:var(--font);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:400;color:var(--text);margin-bottom:0.75rem;line-height:1.1;">Любимая<br><em style="color:var(--accent);font-style:italic;">пьеса или спектакль?</em></h2>
+      <p style="font-size:0.88rem;color:var(--text2);margin-bottom:2rem;line-height:1.7;">Левая панель будет о твоём театре</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1.5rem;" id="ob-plays-grid"></div>
+      <div style="display:flex;gap:0.5rem;">
+        <input type="text" id="ob-play-input" placeholder="Или напиши свой..."
+          style="flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:10px 14px;border-radius:4px;font-size:0.88rem;font-family:var(--sans);">
+        <button onclick="obNext(2)" style="background:var(--accent);border:none;color:var(--bg);padding:10px 20px;border-radius:4px;cursor:pointer;font-weight:600;font-size:0.88rem;">→</button>
+      </div>
+    </div>
+
+    <!-- ШАГ 3: Кто ты -->
+    <div id="ob-step3" style="display:none;">
+      <div style="font-size:0.62rem;letter-spacing:0.25em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem;">Шаг 3 из 3</div>
+      <h2 style="font-family:var(--font);font-size:clamp(1.6rem,4vw,2.4rem);font-weight:400;color:var(--text);margin-bottom:0.75rem;line-height:1.1;">Ты на сайте как<br><em style="color:var(--accent);font-style:italic;">кто?</em></h2>
+      <p style="font-size:0.88rem;color:var(--text2);margin-bottom:2rem;line-height:1.7;">Это поможет настроить AI-помощника</p>
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <button onclick="obFinish('actor')" style="padding:1rem 1.5rem;background:var(--bg2);border:1px solid var(--border2);color:var(--text);border-radius:6px;cursor:pointer;text-align:left;transition:border-color 0.2s;font-size:0.9rem;" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--border2)'">
+          <div style="font-size:0.62rem;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:4px;">Актёр</div>
+          Ищу кастинги и роли
+        </button>
+        <button onclick="obFinish('director')" style="padding:1rem 1.5rem;background:var(--bg2);border:1px solid var(--border2);color:var(--text);border-radius:6px;cursor:pointer;text-align:left;transition:border-color 0.2s;font-size:0.9rem;" onmouseenter="this.style.borderColor='var(--accent)'" onmouseleave="this.style.borderColor='var(--border2)'">
+          <div style="font-size:0.62rem;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:4px;">Режиссёр / Продюсер / КД</div>
+          Ищу актёров для проекта
+        </button>
+        <button onclick="obFinish('curious')" style="padding:1rem 1.5rem;background:var(--bg2);border:1px solid var(--border);color:var(--text2);border-radius:6px;cursor:pointer;text-align:left;font-size:0.9rem;">
+          Просто смотрю
+        </button>
+      </div>
+    </div>
+
+    <!-- Пропустить -->
+    <button onclick="obSkip()" style="position:absolute;top:-2rem;right:0;background:none;border:none;color:var(--text3);font-size:0.75rem;cursor:pointer;letter-spacing:0.08em;">пропустить</button>
+  </div>
+</div>
+
+<style>
+.ob-chip{padding:0.65rem 1rem;background:var(--bg2);border:1px solid var(--border);color:var(--text2);border-radius:6px;cursor:pointer;font-size:0.82rem;text-align:left;transition:all 0.2s;line-height:1.3;}
+.ob-chip:hover,.ob-chip.selected{background:rgba(245,200,66,0.1);border-color:var(--accent);color:var(--text);}
+.ob-chip .ob-chip-year{font-size:0.65rem;color:var(--text3);display:block;margin-top:2px;}
+</style>
+
+<!-- AI АССИСТЕНТ -->
+<div class="modal-ov" id="ai-modal" onclick="mClose(event,'ai-modal')" style="z-index:300;">
+<div class="modal" onclick="event.stopPropagation()" style="max-width:520px;max-height:85vh;display:flex;flex-direction:column;padding:0;overflow:hidden;">
+
+  <!-- Шапка -->
+  <div style="padding:1.1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;flex-shrink:0;"></div>
+      <div>
+        <div style="font-size:0.72rem;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;">AI Помощник · РОЛЬ</div>
+        <div id="ai-subtitle" style="font-size:0.75rem;color:var(--text2);">Выбери режим ниже</div>
+      </div>
+    </div>
+    <button class="mc" onclick="mById('ai-modal')">✕</button>
+  </div>
+
+  <!-- Переключатель режимов -->
+  <div style="display:flex;border-bottom:1px solid var(--border);flex-shrink:0;">
+    <button id="ai-tab-actor" onclick="setAIMode('actor')"
+      style="flex:1;padding:9px;background:var(--accent);border:none;color:var(--bg);font-size:0.78rem;font-weight:600;cursor:pointer;letter-spacing:0.04em;">
+      Я актёр
+    </button>
+    <button id="ai-tab-dir" onclick="setAIMode('director')"
+      style="flex:1;padding:9px;background:none;border:none;border-left:1px solid var(--border);color:var(--text2);font-size:0.78rem;cursor:pointer;letter-spacing:0.04em;">
+      Я продюсер / КД
+    </button>
+    <button id="ai-tab-feedback" onclick="setAIMode('feedback')"
+      style="flex:1;padding:9px;background:none;border:none;border-left:1px solid var(--border);color:var(--text2);font-size:0.78rem;cursor:pointer;letter-spacing:0.04em;">
+      Обратная связь
+    </button>
+  </div>
+
+  <!-- Сообщения -->
+  <div id="ai-messages" style="flex:1;overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:0.65rem;min-height:180px;max-height:320px;"></div>
+
+  <!-- Ввод -->
+  <div style="padding:0.85rem 1.1rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;flex-shrink:0;">
+    <input type="text" id="ai-input"
+      placeholder="Напиши здесь..."
+      style="flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:9px 12px;border-radius:4px;font-size:0.84rem;font-family:var(--sans);"
+      onkeydown="if(event.key==='Enter')sendAI()">
+    <button onclick="sendAI()"
+      style="background:var(--accent);border:none;color:var(--bg);padding:9px 16px;border-radius:4px;cursor:pointer;font-size:0.84rem;font-weight:600;white-space:nowrap;flex-shrink:0;">
+      →
+    </button>
+  </div>
+</div>
+</div>
+
+<style>
+.ai-msg{padding:0.6rem 0.85rem;border-radius:8px;font-size:0.84rem;line-height:1.55;max-width:90%;}
+.ai-msg.user{background:rgba(245,200,66,0.1);border:1px solid rgba(245,200,66,0.2);color:var(--accent);align-self:flex-end;}
+.ai-msg.bot{background:var(--bg3);border:1px solid var(--border);color:var(--text);align-self:flex-start;}
+.ai-msg.bot em{color:var(--accent);font-style:normal;}
+.ai-typing{display:flex;gap:4px;padding:0.6rem 0.85rem;align-self:flex-start;}
+.ai-dot{width:6px;height:6px;border-radius:50%;background:var(--text3);animation:aidot 1.2s infinite;}
+.ai-dot:nth-child(2){animation-delay:0.2s;}
+.ai-dot:nth-child(3){animation-delay:0.4s;}
+@keyframes aidot{0%,80%,100%{transform:scale(0.6);opacity:0.4;}40%{transform:scale(1);opacity:1;}}
+</style>
+
+</body>
+</html>
